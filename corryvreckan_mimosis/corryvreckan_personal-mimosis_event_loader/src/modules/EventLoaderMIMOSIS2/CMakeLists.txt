@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2017-2024 CERN and the Corryvreckan authors
+# SPDX-License-Identifier: MIT
+
+# CORRYVRECKAN_ENABLE_DEFAULT(OFF)
+
+# Define module and return the generated name as MODULE_NAME
+CORRYVRECKAN_GLOBAL_MODULE(MODULE_NAME)
+
+# Add source files to library
+CORRYVRECKAN_MODULE_SOURCES(${MODULE_NAME}
+    EventLoaderMIMOSIS2.cpp
+    # ADD SOURCE FILES HERE...
+)
+
+# EventLoaderMIMOSIS2 requires the TAF decoder.
+FIND_PATH(MIMODAQ_LIB_INCLUDE_DIR
+    NAMES mimo_daq_lib/mimo_daq_lib.h
+    HINTS $ENV{TAF_ROOT} $ENV{TAF_DIR} $ENV{MIMODAQ_LIB_ROOT}
+    PATH_SUFFIXES include code/include)
+FIND_LIBRARY(TAF_LIBRARY
+    NAMES TAF
+    HINTS $ENV{TAF_ROOT} $ENV{TAF_DIR}
+    PATH_SUFFIXES lib bin/lib)
+
+IF(NOT MIMODAQ_LIB_INCLUDE_DIR OR NOT TAF_LIBRARY)
+    MESSAGE(FATAL_ERROR
+            "EventLoaderMIMOSIS2 requires TAF. Configure with -DBUILD_EventLoaderMIMOSIS2=ON "
+            "and provide MIMODAQ_LIB_INCLUDE_DIR and TAF_LIBRARY.")
+ENDIF()
+
+TARGET_INCLUDE_DIRECTORIES(${MODULE_NAME} PRIVATE ${MIMODAQ_LIB_INCLUDE_DIR})
+TARGET_LINK_LIBRARIES(${MODULE_NAME} ${TAF_LIBRARY} ${ROOT_LIBRARIES})
+MESSAGE(STATUS "EventLoaderMIMOSIS2: using TAF library (${TAF_LIBRARY})")
+
+# Provide standard install target
+CORRYVRECKAN_MODULE_INSTALL(${MODULE_NAME})
+
+

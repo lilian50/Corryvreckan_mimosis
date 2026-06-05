@@ -1,0 +1,194 @@
+\hypertarget{analysisefficiency}{%
+\section{AnalysisEfficiency}\label{analysisefficiency}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}}),
+Jens Kroeger
+(\href{mailto:jens.kroeger@cern.ch}{\nolinkurl{jens.kroeger@cern.ch}})
+\textbf{Module Type}: \emph{DUT} \textbf{Detector Type}: \emph{all}
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module measures the efficiency of the DUT by comparing its cluster
+positions with the interpolated track position at the DUT. It also
+comprises a range of histograms to investigate where inefficiencies
+might come from.
+
+The efficiency is calculated as the fraction of tracks with associated
+clusters on the DUT over the the total number of tracks intersecting the
+DUT (or region-of-interest, if defined). It is stored in a ROOT
+\passthrough{\lstinline!TEfficiency!} object (see below). Its
+uncertainty is calculated using the default ROOT
+\passthrough{\lstinline!TEfficiency!} method which is applying a
+Clopper-Pearson confidence interval of one sigma. Analogue to a Gaussian
+sigma, this corresponds to the central 68.3\% of a binomial distribution
+for the given efficiency but taking into account a lower limit of 0 and
+an upper limit of 1. This method is recommended by the Particle Data
+Group. More information can be found in the ROOT
+\passthrough{\lstinline!TEfficiency!} class reference, section
+\passthrough{\lstinline!ClopperPearson()!}
+\textcite{root-tefficiency-class-ref}.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!time\_cut\_frameedge!}: Parameter to discard
+  telescope tracks at the frame edges (start and end of the current
+  event window). Defaults to \passthrough{\lstinline!20ns!}.
+\item
+  \passthrough{\lstinline!chi2ndof\_cut!}: Acceptance criterion for
+  telescope tracks, defaults to a value of \passthrough{\lstinline!3!}.
+\item
+  \passthrough{\lstinline!inpixel\_bin\_size!}: Parameter to set the bin
+  size of the in-pixel 2D efficiency histogram. This should be given in
+  units of distance. Different bin sizes can be set for the x and y
+  axis. Defaults to \passthrough{\lstinline!1.0um!},
+  \passthrough{\lstinline!1.0um!}.
+\item
+  \passthrough{\lstinline!inpixel\_cut\_edge!}: Parameter to exclude
+  tracks going within a cut-distance to the pixel edge. Effectively
+  defines an in-pixel ROI. Different cuts can be set for the x and y
+  axis. Defaults to \passthrough{\lstinline!5um!},
+  \passthrough{\lstinline!5um!}.
+\item
+  \passthrough{\lstinline!masked\_pixel\_distance\_cut!}: Distance (in
+  pixels) to exclude tracks passing close to masked pixel. Defaults to
+  \passthrough{\lstinline!1!}.
+\item
+  \passthrough{\lstinline!require\_associated\_cluster\_on!}: Names of
+  detectors which are required to have an associated cluster to the
+  telescope tracks. Detectors listed here must be marked as
+  \passthrough{\lstinline!role = DUT!} in the detector configuration
+  file. Only tracks satisfying this requirement are accepted for the
+  efficiency measurement. If empty, no detector is required. Default is
+  empty.
+\item
+  \passthrough{\lstinline!spatial\_cut\_sensoredge!}: Parameter to
+  discard telescope tracks at the sensor edges in fractions of pixel
+  pitch. Defaults to \passthrough{\lstinline!1!}.
+\item
+  \passthrough{\lstinline!fake\_rate\_distance!}: Distance cut used in
+  the fake rate estimate. Given in units of the pixel pitch. Defaults to
+  \passthrough{\lstinline!2!}.
+\item
+  \passthrough{\lstinline!fake\_rate\_method!}: Method used in the fake
+  rate estimate. The main idea is to look for clusters and hits that are
+  far away from reconstructed tracks. Those are defined as fake, which
+  neglects effects of tracking in-efficiency. There are two slightly
+  different methods. The \passthrough{\lstinline!RADIUS!} method
+  considers DUT clusters without reconstructed track in a radius of
+  \passthrough{\lstinline!fake\_rate\_distance!} pixel pitches around
+  them as fake. The \passthrough{\lstinline!EDGE!} method looks for
+  events without tracks intercepting the DUT within its active area plus
+  \passthrough{\lstinline!fake\_rate\_distance!} pixel pitches in each
+  direction, and considers all DUT activity in these events as fake. The
+  former method is intended for large DUTs, the latter for small ones.
+  Defaults to \passthrough{\lstinline!RADIUS!}.
+\item
+  \passthrough{\lstinline!fake\_rate\_histo\_range!}: Specifies the
+  maximum x-axis value for fake rate histograms. Defaults to
+  \passthrough{\lstinline!25!}.
+\item
+  \passthrough{\lstinline!n\_charge\_bins!}: Number of bins for pixel
+  and cluster charge distributions. Defaults to
+  \passthrough{\lstinline!1000!}.
+\item
+  \passthrough{\lstinline!charge\_histo\_range!}: Maximum value for
+  pixel and cluster charge distributions. Defaults to
+  \passthrough{\lstinline!1000!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For the DUT, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    2D Map of in-pixel efficiency and in-pixel efficiency within
+    in-pixel ROI
+  \item
+    2D Maps of chip efficiency in local and global coordinates, filled
+    at the position of the track intercept point or at the position of
+    the associated cluster center
+  \item
+    2D Map of pixel efficiency, for the full matrix, filled at the pixel
+    (of the associated cluster) through which the track goes,
+    constrained to an in-pixel ROI defined by
+    \passthrough{\lstinline!inpixel\_cut\_edge!}.
+  \item
+    2D Maps of the position difference of a track with and without
+    associated cluster to the previous track
+  \item
+    2D Map of the distance between track intersection and associated
+    cluster
+  \end{itemize}
+\item
+  1D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Histogram of all single-pixel efficiencies
+  \item
+    Histograms of time difference of the matched and non-matched track
+    time to the previous track
+  \item
+    Histograms of the row and column difference of the matched and
+    non-matched track time to the previous track
+  \item
+    Histograms of the time difference of a matched (non-matched) cluster
+    to a previous hit (not matter if noise or track)
+  \item
+    Distribution of cluster-track distances
+  \end{itemize}
+\item
+  Fake rate plots (if enabled):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Number of fake pixels per event as histogram, map, and as function
+    of time.
+  \item
+    Number of fake clusters per event as histogram.
+  \item
+    Pixel and cluster charge distributions for fake pixels and clusters.
+  \item
+    Cluster size of fake clusters as histogram.
+  \end{itemize}
+\item
+  Other:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Value of total efficiency as \passthrough{\lstinline!TEfficiency!}
+    including (asymmetric) error bars (total and restricted to in-pixel
+    ROI)
+  \item
+    Efficiency as function of column and row, and vs.~time
+  \end{itemize}
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[AnalysisEfficiency]
+chi2ndof_cut = 5
+\end{lstlisting}
+
+\autocite{root-tefficiency-class-ref}:
+https://root.cern.ch/doc/master/classTEfficiency.html\#ae80c3189bac22b7ad15f57a1476ef75b

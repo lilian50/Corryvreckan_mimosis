@@ -1,0 +1,64 @@
+\hypertarget{analysisbeamprofile}{%
+\section{AnalysisBeamProfile}\label{analysisbeamprofile}}
+
+\textbf{Maintainer}: Paul Schuetze (paul.schuetze@desy.de)
+\textbf{Module Type}: \emph{DETECTOR} \textbf{Detector Type}:
+\emph{all}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This is a module analyzing the beam profile seen by a detector. It
+interprets individual events of individual detector planes as beam
+profiles and analyses these profiles with respect to their center
+position, widths and the total charge.
+
+As a result, it produces a single cluster per event representing the
+beam properties. Note that these clusters do not correspond well to
+clusters created in other clustering algorithms as this algorithm does
+not consider the proximity of pixel hits but assigns all pixel hits of
+an event to a single cluster.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!charge\_weighting!}: Use pixel charge as
+  weighting parameter for profile measurements. Defaults to
+  \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!fitted\_profile!}: Use fit to gaussian
+  distribution instead of statistical evaluation for profile
+  quantification. Defaults to \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!plot\_frames!}: Initial axis scaling, number
+  of events to be plotted on event-dependent graphs. Defaults to
+  \passthrough{\lstinline!1000!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each detector the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Hit maps and projections onto x- and y-axis
+\item
+  Number of hits and charge per frame
+\item
+  Histogram of center positions and widths of the beam spot
+\item
+  All of the above as a function of the frame number
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[AnalysisBeamProfile]
+\end{lstlisting}

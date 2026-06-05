@@ -1,0 +1,165 @@
+\hypertarget{tracking4d}{%
+\section{Tracking4D}\label{tracking4d}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}}),
+Paul Schütze
+(\href{mailto:paul.schuetze@desy.de}{\nolinkurl{paul.schuetze@desy.de}})\\
+\textbf{Module Type}: \emph{GLOBAL}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module performs a basic tracking method.
+
+The track finding works as follows. All combinations of clusters in the
+first and the last hit detector plane are connected to form a straight
+line. Clusters in further detectors are consecutively added if they are
+within the spatial cuts (in local coordinates) and time cuts, updating
+the reference track at each stage. The DUT plane can be excluded from
+the track finding.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!time\_cut\_rel!}: Factor by which the
+  \passthrough{\lstinline!time\_resolution!} of each detector plane will
+  be multiplied, either the \passthrough{\lstinline!time\_resolution!}
+  of the first plane in Z or the current telescope plane, whichever is
+  largest. This calculated value is then used as the maximum time
+  difference allowed between clusters and a track for association to the
+  track. This allows the time cuts between different planes to be
+  detector appropriate. By default, a relative time cut is applied.
+  Absolute and relative time cuts are mutually exclusive. Defaults to
+  \passthrough{\lstinline!3.0!}.
+\item
+  \passthrough{\lstinline!time\_cut\_abs!}: Specifies an absolute value
+  for the maximum time difference allowed between clusters and a track
+  for association to the track. Absolute and relative time cuts are
+  mutually exclusive. No default value.
+\item
+  \passthrough{\lstinline!spatial\_cut\_rel!}: Factor by which the
+  \passthrough{\lstinline!spatial\_resolution!} in x and y of each
+  detector plane will be multiplied. These calculated values are
+  defining an ellipse which is then used as the maximum distance in the
+  local XY plane allowed between clusters and a track for association to
+  the track. This allows the spatial cuts between different planes to be
+  detector appropriate. By default, a relative spatial cut is applied.
+  Absolute and relative spatial cuts are mutually exclusive. Defaults to
+  \passthrough{\lstinline!3.0!}.
+\item
+  \passthrough{\lstinline!spatial\_cut\_abs!}: Specifies a set of
+  absolute value (x and y) which defines an ellipse for the maximum
+  spatial distance in the local XY plane between clusters and a track
+  for association to the track. Absolute and relative spatial cuts are
+  mutually exclusive. No default value.
+\item
+  \passthrough{\lstinline!min\_hits\_on\_track!}: Minimum number of
+  associated clusters needed to create a track, equivalent to the
+  minimum number of planes required for each track. Default value is
+  \passthrough{\lstinline!6!}.
+\item
+  \passthrough{\lstinline!exclude\_dut!}: Boolean to choose if the DUT
+  plane is included in the track finding. Default value is
+  \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!exclude\_from\_seed!}: Names of detectors
+  which should not be used as the first detector for the creation of the
+  straight line track seed, even if they are used in the tracking. This
+  can be useful to build better seed tracks e.g.~if the first plane in z
+  has a much worse spatial resolution than the following tracking
+  planes. Default is empty.
+\item
+  \passthrough{\lstinline!require\_detectors!}: Names of detectors which
+  are required to have a cluster on the track. If a track does not have
+  a cluster from all detectors listed here, it is rejected. If empty, no
+  detector is required. Default is empty.
+\item
+  \passthrough{\lstinline!timestamp\_from!}: Defines the detector which
+  provides the track timestamp. This detector is by default added to
+  \passthrough{\lstinline!required\_detector!}. If empty, the average
+  timestamp of all clusters on the track will be used. Empty by default.
+\item
+  \passthrough{\lstinline!track\_model!}: Select the track model used
+  for reconstruction. A simple line fit ignoring scattering
+  (\passthrough{\lstinline!straightline!}) and a General-Broken-Lines
+  (\passthrough{\lstinline!gbl!}) are currently supported. Defaults to
+  \passthrough{\lstinline!straightline!}.
+\item
+  \passthrough{\lstinline!exclude\_auxiliary!}: Switch to select whether
+  to include or exclude auxiliary devices
+\item
+  \passthrough{\lstinline!momentum!}: Set the beam momentum. Defaults to
+  5 GeV
+\item
+  \passthrough{\lstinline!volume\_scattering!}: Select if volume
+  scattering will be taken into account - defaults to false
+\item
+  \passthrough{\lstinline!volume\_radiation\_length!}: Define the
+  radiation length of the volume around the telescope. Defaults to dry
+  air with a radiation length of \passthrough{\lstinline!304.2 m!}
+\item
+  \passthrough{\lstinline!lorentz\_beta!}: Lorentz beta factor. For low
+  momentum particles, it impacts the estimation of the scattering angle.
+  Defaults to \passthrough{\lstinline!1!}.
+\item
+  \passthrough{\lstinline!particle\_charge!}: Particle charge number.
+  Defaults to \passthrough{\lstinline!1!}.
+\item
+  \passthrough{\lstinline!reject\_by\_roi!}: If true, tracks
+  intercepting any detector outside its ROI will be rejected. Defaults
+  to \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!unique\_cluster\_usage!}: Only use a cluster
+  for one track - in the case of multiple assignments, the track with
+  the best chi2/ndof is kept. Defaults to
+  \passthrough{\lstinline!false!}
+\item
+  \passthrough{\lstinline!max\_plot\_chi2!}: Option to define the
+  maximum chi2 in plots for chi2 and chi2/ndof - with an ill-aligned
+  telescope, this is necessary for an initial alignment step. Defaults
+  to \passthrough{\lstinline!50.0!}
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+The following plots are produced only once:
+
+\begin{itemize}
+\tightlist
+\item
+  Histograms of the track chi2 and track chi2/ndf
+\item
+  Histogram of the clusters per track, and tracks per event
+\item
+  Histograms of the track angle with respect to the X/Y-axis
+\end{itemize}
+
+For each detector, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Histograms of the track residual in X/Y for various cluster sizes
+  (1-3)
+\item
+  Histograms with the pointing resolution on each detector
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[Tracking4D]
+min_hits_on_track = 4
+spatial_cut_abs = 300um, 300um
+time_cut_abs = 200ns
+exclude_dut = true
+require_detectors = "ExampleDetector_0", "ExampleDetector_1"
+track_model = "straightline"
+\end{lstlisting}

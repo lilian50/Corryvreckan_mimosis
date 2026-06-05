@@ -1,0 +1,86 @@
+\hypertarget{analysismaterialbudget}{%
+\section{AnalysisMaterialBudget}\label{analysismaterialbudget}}
+
+\textbf{Maintainer}: Paul Schuetze (paul.schuetze@desy.de)
+\textbf{Module Type}: \emph{GLOBAL}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module analyses the kink angle distributions at the position of a
+scatterer. This requires the availability of
+\passthrough{\lstinline!Multiplet!} tracks. A material budget image is
+computed, which represents the widths of the scattering angle
+distribution of all particles traversing a given image cell. The widths
+are calculated as average absolute deviation from
+\passthrough{\lstinline!0!} for the selected quantile of the
+distribution. At this point, no attempt is made to translate this width
+into the actual material budget (x/X0), given the fact that the absolute
+values strongly depend on the detector setup and the detector resolution
+and include scattering in air and neighbouring detectors. For this, a
+calibration would be required for every individual setup.
+
+Further information on this technique can be found in
+\autocite{material_budget_imaging}.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!image\_size!}: Two dimensional Field of view
+  extent for all histograms. Defaults to
+  \passthrough{\lstinline!10mm 10 mm!}.
+\item
+  \passthrough{\lstinline!cell\_size!}: Binning of histograms and image
+  cell sizes for material budget images in two dimensions. Defaults to
+  \passthrough{\lstinline!50um 50um!}.
+\item
+  \passthrough{\lstinline!angle\_cut!}: Maximum kink angle to evaluate.
+  Defaults to \passthrough{\lstinline!100 mrad!}.
+\item
+  \passthrough{\lstinline!quantile!}: Fraction of entries per
+  distribution for which the width is evaluated in material budget
+  images. Defaults to \passthrough{\lstinline!0.9!}.
+\item
+  \passthrough{\lstinline!min\_cell\_content!}: Minimum number of
+  registered kink angles per image cell required for the cell evaluation
+  in the material budget image. Defaults to
+  \passthrough{\lstinline!20!}.
+\item
+  \passthrough{\lstinline!update!}: Determines whether the material
+  budget image is updated during run time. Otherwise this process is
+  done only once during the finalisation. Defaults to
+  \passthrough{\lstinline!false!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+\begin{itemize}
+\tightlist
+\item
+  Histogram of kink angles in x/y
+\item
+  Profile of squared kink angles along x/y
+\item
+  2D profile of squared kink angles (material budget image)
+\item
+  2D histogram of angle distribution width per image cell (material
+  budget image)
+\item
+  Histogram of the number of registered kink angles per image cell
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[AnalysisMaterialBudget]
+image_size = 20mm 10mm
+cell_size = 100um 100um
+\end{lstlisting}
+
+\autocite{material_budget_imaging}: https://doi.org/10.1063/1.5005503

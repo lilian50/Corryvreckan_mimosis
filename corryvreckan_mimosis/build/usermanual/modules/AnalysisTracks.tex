@@ -1,0 +1,41 @@
+\hypertarget{analysistracks}{%
+\section{AnalysisTracks}\label{analysistracks}}
+
+\textbf{Maintainer}: Lennart Huth (lennart.huth@desy.de) \textbf{Module
+Type}: \emph{GLOBAL}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+Study reconstructed tracks in each event by calculating the distance
+between tracks in an event. In addition cluster assignments to multiple
+tracks is plotted. Finally the number of tracks is correlated with the
+number of tracks reconstructed.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+No parameters are used from the configuration file.
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each detector the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histogram of number of tracks versus clusters
+\item
+  1D histogram of absolute distance between tracks
+\item
+  1D histogram of number of times a cluster is used in a track
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[AnalysisTracks]
+\end{lstlisting}

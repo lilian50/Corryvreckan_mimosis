@@ -1,0 +1,7 @@
+module "GuiDisplay" {
+  requires cplusplus
+  module "/data/home-local/llorgane/environnement_de_travail/corryvreckan_mimosis/corryvreckan_personal-mimosis_event_loader/src/modules/OnlineMonitor/GuiDisplay.hpp" { header "/data/home-local/llorgane/environnement_de_travail/corryvreckan_mimosis/corryvreckan_personal-mimosis_event_loader/src/modules/OnlineMonitor/GuiDisplay.hpp" export * }
+  link "libGuiDisplay.so"
+  export *
+}
+

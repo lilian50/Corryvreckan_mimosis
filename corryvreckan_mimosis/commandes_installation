@@ -1,0 +1,6 @@
+
+
+
+#commands for the installation
+cmake   -DBUILD_EventLoaderMIMOSIS2=ON   -DMIMODAQ_LIB_INCLUDE_DIR=~/environnement_de_travail/corryvreckan_mimosis/corryvreckan_personal-mimosis_event_loader/src/modules/EventLoaderMIMOSIS2/   -DTAF_LIBRARY=~/environnement_de_travail/TAF/taf-master/bin/lib/libTAF.so ../corryvreckan_personal-mimosis_event_loader
+

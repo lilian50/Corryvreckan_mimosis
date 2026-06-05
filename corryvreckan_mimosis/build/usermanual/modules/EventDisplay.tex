@@ -1,0 +1,39 @@
+\hypertarget{eventdisplay}{%
+\section{EventDisplay}\label{eventdisplay}}
+
+\textbf{Maintainer}: Simon Spannagel (simon.spannagel@desy.de), Sara
+Ruiz Daza (sara.ruiz.daza@desy.de) \textbf{Module Type}: \emph{DETECTOR}
+\textbf{Status}: Immature
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module creates hitmaps of individual events.
+
+It should be noted that this is only useful for a small number of
+events. It is suggested to use this module only after filtering
+interesting events using the \passthrough{\lstinline!FilterEvents!}
+module.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+No parameters are used from the configuration file.
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each detector the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histogram of pixel raw data.
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[EventDisplay]
+\end{lstlisting}

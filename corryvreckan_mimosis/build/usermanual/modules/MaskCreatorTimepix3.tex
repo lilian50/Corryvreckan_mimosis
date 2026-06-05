@@ -1,0 +1,31 @@
+\hypertarget{maskcreatortimepix3}{%
+\section{MaskCreatorTimepix3}\label{maskcreatortimepix3}}
+
+\textbf{Maintainer}: Daniel Hynds
+(\href{mailto:daniel.hynds@cern.ch}{\nolinkurl{daniel.hynds@cern.ch}})\\
+\textbf{Module Type}: \emph{DETECTOR}\\
+\textbf{Detector Type}: \emph{Timepix3}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module reads in \passthrough{\lstinline!pixel!} objects for each
+device from the clipboard, masks all pixels with a hit rate larger than
+10 times the mean hit rate, and updates the trimdac chip configuration
+file for the device with these masked pixels. If this file does not
+exist yet, a new file named
+\passthrough{\lstinline!<detectorID>\_trimdac\_masked.txt!} will be
+created.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+No parameters are used from the configuration file.
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[MaskCreatorTimepix3]
+\end{lstlisting}

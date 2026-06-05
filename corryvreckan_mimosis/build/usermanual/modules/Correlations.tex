@@ -1,0 +1,127 @@
+\hypertarget{correlations}{%
+\section{Correlations}\label{correlations}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}}),
+Daniel Hynds
+(\href{mailto:daniel.hynds@cern.ch}{\nolinkurl{daniel.hynds@cern.ch}})\\
+\textbf{Module Type}: \emph{DETECTOR}\\
+\textbf{Detector Type}: \emph{all}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module collects \passthrough{\lstinline!pixel!} and
+\passthrough{\lstinline!cluster!} objects from the clipboard and creates
+correlation and timing plots with respect to the reference detector. No
+plots are produced for \passthrough{\lstinline!aux!} devices.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!do\_time\_cut!}: Boolean to switch on/off the
+  cut on cluster times for correlations. Defaults to
+  \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!time\_cut\_rel!}: Number of standard
+  deviations the \passthrough{\lstinline!time\_resolution!} of the
+  detector plane will be multiplied by. This value is then used as the
+  maximum time difference for cluster correlation if
+  \passthrough{\lstinline!do\_time\_cut = true!}. A relative time cut is
+  applied by default when
+  \passthrough{\lstinline!do\_time\_cut = true!}. Absolute and relative
+  time cuts are mutually exclusive. Defaults to
+  \passthrough{\lstinline!3.0!}.
+\item
+  \passthrough{\lstinline!time\_cut\_abs!}: Specifies an absolute value
+  for the maximum time difference allowed for cluster correlation if
+  \passthrough{\lstinline!do\_time\_cut = true!}. Absolute and relative
+  time cuts are mutually exclusive. No default value.
+\item
+  \passthrough{\lstinline!correlation\_vs\_time!}: Enable plotting of
+  spatial and time correlation as a function of time. Default value is
+  \passthrough{\lstinline!false!} because of the time required to fill
+  the histogram with many bins.
+\item
+  \passthrough{\lstinline!time\_binning!}: Specifies the binning of the
+  time correlations plots. Defaults to \passthrough{\lstinline!1ns!}.
+\item
+  \passthrough{\lstinline!range\_abs!}: Parameter to allow setting up
+  the range in global coordinates in which residuals get plotted (mm, +-
+  around 0). Default is \passthrough{\lstinline!10mm!}. This needs to be
+  increased for large sensors, where the alignment might be out by well
+  more than 10mm and thus residual plots might be empty in the range +-
+  10.
+\item
+  \passthrough{\lstinline!nbins\_global!}: Parameter to allow setting
+  how many bins are used for those correlation histograms. Default is
+  1000. This might need to be increased or decreased when you set the
+  parameter \passthrough{\lstinline!range\_abs!} to something very
+  different from the default.
+\item
+  \passthrough{\lstinline!output\_plots\_trigger\_max!}: The max trigger
+  number on the x-axis of the correlation\_vs\_trigger plots depicting
+  the spatial correlation as a function of the corry event number.
+  Defaults to \passthrough{\lstinline!100000!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each device the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Hitmaps on pixel and cluster-level
+  \item
+    Time correlation over time (on cluster and pixel level)
+  \item
+    Time correlation over raw value (both on cluster and pixel level)
+  \item
+    Correlations in X/Y, columns/columns, columns/rows, rows/rows and
+    rows/columns in local coordinates
+  \item
+    Correlations in X and Y in global coordinates
+  \item
+    Correlations between the device and the reference in X/X, Y/Y, X/Y,
+    Y/X versus trigger number
+  \end{itemize}
+\item
+  1D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Correlations between the device and the reference in X/X, Y/Y, X/Y,
+    Y/X
+  \item
+    Correlations in X and Y in global coordinates versus time
+  \item
+    Correlation times (nanosecond binning) histogram, range covers 2 *
+    \passthrough{\lstinline!timing\_cut!}
+  \item
+    Correlation times (on pixel level, all other histograms take
+    clusters)
+  \item
+    Correlation times (integer values) histogram
+  \end{itemize}
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[Correlations]
+do_time_cut = true
+time_cut_rel = 5.0
+\end{lstlisting}

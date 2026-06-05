@@ -1,0 +1,115 @@
+\hypertarget{analysisparticleflux}{%
+\section{AnalysisParticleFlux}\label{analysisparticleflux}}
+
+\textbf{Maintainer}: Maximilian Felix Caspar
+(\href{mailto:maximilian.caspar@desy.de}{\nolinkurl{maximilian.caspar@desy.de}})
+\textbf{Module Type}: \emph{GLOBAL} \textbf{Status}: Experimental
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+\passthrough{\lstinline!AnalysisParticleFlux!} records the zenith and
+azimuth angles of tracks. The binning of the resulting histograms as
+well as the bounds are parameters to the module.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  Parameters of the azimuthal angle histogram:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \passthrough{\lstinline!azimuth\_low!}: Lower bound of the azimuth
+    histogram. Defaults to \passthrough{\lstinline!0 deg!}.
+  \item
+    \passthrough{\lstinline!azimuth\_high!}: Upper bound of the azimuth
+    histogram. Defaults to \passthrough{\lstinline!360 deg!}.
+  \item
+    \passthrough{\lstinline!azimuth\_granularity!}: Number of bins in
+    \(`\varphi`\) which defaults to \passthrough{\lstinline!36!}.
+  \end{itemize}
+\item
+  Parameters of the zenith angle histogram:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \passthrough{\lstinline!zenith\_low!}: Lower bound of the zenith
+    histogram. Defaults to \passthrough{\lstinline!0 deg!}.
+  \item
+    \passthrough{\lstinline!zenith\_high!}: Upper bound of the zenith
+    histogram. Defaults to \passthrough{\lstinline!90 deg!}.
+  \item
+    \passthrough{\lstinline!zenith\_granularity!}: Number of bins in
+    \(`\vartheta`\) which defaults to \passthrough{\lstinline!9!}.
+  \end{itemize}
+\item
+  \passthrough{\lstinline!track\_intercept!}: Value of \(`z`\) where the
+  track angles are calculated. Defaults to \passthrough{\lstinline!0.0!}
+  and does not affect the analysis for
+  \passthrough{\lstinline!straightline!} tracks.
+\item
+  \passthrough{\lstinline!output\_plots\_in\_degrees!}:Controls the
+  angle unit of the output histograms - \passthrough{\lstinline!deg!} if
+  true or \passthrough{\lstinline!rad!} if false. Defaults to
+  \passthrough{\lstinline!true!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+The following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Zenith angle vs.~azimuthal angle of tracks
+  \item
+    Zenith angle vs.~azimuthal angle particle divided by bin solid angle
+  \end{itemize}
+\item
+  1D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Histogram of the azimuth angle of tracks
+  \item
+    Histogram of the zenith angle of tracks
+  \item
+    Histogram of the azimuth angle of tracks divided by bin solid angle
+  \item
+    Histogram of the zenith angle of tracks divided by bin solid angle
+  \end{itemize}
+\item
+  If there are 3 or more detectors:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Zenith and azimuth dependent efficiencies for each detector
+  \item
+    2D efficiency map (zenith vs.~azimuth) for each detector
+  \end{itemize}
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+This module is intended to be used \textbf{after} the
+\passthrough{\lstinline!Tracking4D!} module:
+
+\begin{lstlisting}
+[AnalysisParticleFlux]
+zenithHigh = 20deg
+zenithGranularity = 10
+\end{lstlisting}

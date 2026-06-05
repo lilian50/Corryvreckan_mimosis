@@ -1,0 +1,134 @@
+\hypertarget{alignmentdutresidual}{%
+\section{AlignmentDUTResidual}\label{alignmentdutresidual}}
+
+\textbf{Maintainer}: Daniel Hynds
+(\href{mailto:daniel.hynds@cern.ch}{\nolinkurl{daniel.hynds@cern.ch}}),
+Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}})\\
+\textbf{Module Type}: \emph{DUT}\\
+\textbf{Detector Type}: \emph{all}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module performs translational and rotational DUT alignment. The
+alignment is performed with respect to the reference plane set in the
+configuration file.
+
+This module uses tracks for alignment. The module moves the detector it
+is instantiated for and minimizes the unbiased residuals calculated from
+the track intercepts with the plane.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!iterations!}: Number of times the chosen
+  alignment method is to be iterated. Default value is
+  \passthrough{\lstinline!3!}.
+\item
+  \passthrough{\lstinline!align\_position!}: Boolean to select whether
+  to align the translational displacements of the detector or not. Note
+  that the Z displacement is never aligned. Specify the axes using
+  \passthrough{\lstinline!align\_position\_axes!}. The default value is
+  \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!align\_orientation!}: Boolean to select
+  whether to align the rotations of the detector under consideration or
+  not. Specify the axes using
+  \passthrough{\lstinline!align\_orientation\_axes!}. The default value
+  is \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!align\_position\_axes!}: Define for which axes
+  to perform translational alignment. The default value is
+  \passthrough{\lstinline!xy!}, which means both X and Y displacements
+  of the detector will be aligned.
+\item
+  \passthrough{\lstinline!align\_orientation\_axes!}: Define for which
+  axes to perform rotational alignment if
+  \passthrough{\lstinline!align\_orientation = true!}. The default value
+  is \passthrough{\lstinline!012!}, which means that rotations around
+  all axis will be aligned. \passthrough{\lstinline!012!} always
+  represent the angles in order of the geometry file, independent of the
+  \passthrough{\lstinline!orientation\_mode!}
+\item
+  \passthrough{\lstinline!prune\_tracks!}: Boolean to set if tracks with
+  a number of associated clusters \textgreater{}
+  \passthrough{\lstinline!max\_associated\_clusters!} or with a track
+  chi\^{}2 \textgreater{} \passthrough{\lstinline!max\_track\_chi2ndof!}
+  should be excluded from use in the alignment. The number of discarded
+  tracks is written to the terminal. Default is
+  \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!max\_associated\_clusters!}: Maximum number of
+  associated clusters per track allowed when
+  \passthrough{\lstinline!prune\_tracks = true!} for the track to be
+  used in the alignment. Default value is \passthrough{\lstinline!1!}.
+\item
+  \passthrough{\lstinline!max\_track\_chi2ndof!}: Maximum track chi\^{}2
+  value allowed when \passthrough{\lstinline!prune\_tracks = true!} for
+  the track to be used in the alignment. Default value is
+  \passthrough{\lstinline!10.0!}.
+\item
+  \passthrough{\lstinline!workers!}: Specify the number of workers to
+  use in total, should be strictly larger than zero. Defaults to the
+  number of native threads available on the system minus one, if this
+  can be determined, otherwise one thread is used.
+\item
+  \passthrough{\lstinline!residuals!}: Array of formulas for unbiased x
+  and y residuals. Any 2D TFormula can be used, the variables
+  \passthrough{\lstinline!x!} and \passthrough{\lstinline!y!} represent
+  the \emph{track intercept} with the plane and the \emph{cluster
+  position} respectively. Default formulas:
+  \passthrough{\lstinline!x - y!}. Parameters can be used
+  (\passthrough{\lstinline![0]!}, \passthrough{\lstinline![1]!}, \ldots)
+  and have to be separately specified (see below). It should be noted
+  that the formula does \emph{not} support units, values with units have
+  to be specified as separate parameters. Both and only the functions
+  residual\_x and residual\_y must be defined if used.
+\item
+  \passthrough{\lstinline!parameters\_residuals!}: Array of factors,
+  representing the parameters of the above correction function. Defaults
+  to an empty array, i.e.~by default no parameters are needed.
+\item
+  \passthrough{\lstinline!spatial\_cut\_sensoredge!} : Define the
+  minimal distance a track has to have from the sensors edge. Defaults
+  to \passthrough{\lstinline!0!}
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For the DUT, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Residuals in X and Y (calculated in local coordinates)
+\item
+  Profile plot of residual in X vs.~X, X vs.~Y, Y vs.~X and Y vs.~Y
+  position
+\item
+  Graphs of the translational shifts along the X/Y-axis vs.~the
+  iteration number
+\item
+  Graphs of the rotational shifts along the X/Y/Z-axis vs.~the iteration
+  number
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[Corryvreckan]
+# The global track limit can be used to reduce the run time:
+number_of_tracks = 200000
+
+[AlignmentDUTResidual]
+# example of redefinition of residuals in x and y
+residuals = "(TMath::Abs(x - y) - [0])*TMath::Sign(1,(x - y))","(TMath::Abs(x - y) - [0])*TMath::Sign(1,(x - y))*[1]"
+parameters_residuals = 16.9um, 17.4um, 1
+\end{lstlisting}

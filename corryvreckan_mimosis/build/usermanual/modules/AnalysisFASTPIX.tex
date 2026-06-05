@@ -1,0 +1,111 @@
+\hypertarget{analysisfastpix}{%
+\section{AnalysisFASTPIX}\label{analysisfastpix}}
+
+\textbf{Maintainer}: Eric Buschmann (eric.buschmann@cern.ch)
+\textbf{Module Type}: \emph{DUT} \textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+Analysis module for FASTPIX detector.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!chi2ndof\_cut!}: Acceptance criterion for the
+  maximum telescope tracks chi2/ndf, defaults to a value of
+  \passthrough{\lstinline!3!}.
+\item
+  \passthrough{\lstinline!time\_cut\_frameedge!}: Parameter to discard
+  telescope tracks at the event edges. Defaults to
+  \passthrough{\lstinline!20ns!}.
+\item
+  \passthrough{\lstinline!time\_cut\_deadtime!}: Parameter to discard
+  telescope tracks during oscilloscope dead time. Defaults to
+  \passthrough{\lstinline!5us!}.
+\item
+  \passthrough{\lstinline!time\_cut\_trigger!}: Parameter to include
+  telescope tracks around oscilloscope trigger. Defaults to
+  +/-\passthrough{\lstinline!250ns!}.
+\item
+  \passthrough{\lstinline!use\_closest\_cluster!}: If
+  \passthrough{\lstinline!true!} the cluster with the smallest distance
+  to the track is used if a track has more than one associated cluster.
+  If \passthrough{\lstinline!false!}, loop over all associated clusters.
+  Defaults to \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!roi\_inner!}: If
+  \passthrough{\lstinline!true!} all pixels inside the matrix with a one
+  pixel wide border around the edge are included in the ROI. If
+  \passthrough{\lstinline!false!} the ROI is defined as a rectangle with
+  a margin of \passthrough{\lstinline!roi\_margin\_x!} pixels in x and
+  \passthrough{\lstinline!roi\_margin\_y!} pixels in y. Defaults to
+  \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!roi\_margin\_x!}: Used only when
+  \passthrough{\lstinline!roi\_inner!} is
+  \passthrough{\lstinline!false!}. ROI margin on the left and right edge
+  of the matrix in pixels. Defaluts to \passthrough{\lstinline!1!}.
+\item
+  \passthrough{\lstinline!roi\_margin\_y!}: Used only when
+  \passthrough{\lstinline!roi\_inner!} is
+  \passthrough{\lstinline!false!}. ROI margin on the top and bottom edge
+  of the matrix in pixels. Defaults to \passthrough{\lstinline!0.5!}.
+\item
+  \passthrough{\lstinline!triangle\_bins!}: Controls the number of bins
+  in a hexagonal histogram. Each hexagon is split into 6 triangles with
+  \passthrough{\lstinline!triangle\_bins!}\^{}2 bins. Defaults to
+  \passthrough{\lstinline!15!}, i.e.~6*15\^{}2 = 1350 bins.
+\item
+  \passthrough{\lstinline!bin\_size!}: Bin size in 2D hit maps. Defaults
+  to \passthrough{\lstinline!2.5um!}.
+\item
+  \passthrough{\lstinline!hist\_scale!}: Scales 2D hit maps to
+  \passthrough{\lstinline!hist\_scale!} times the width and height of
+  the pixel matrix. Defaults to \passthrough{\lstinline!1.75!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For the DUT, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Maps of track intercepts with and without associated FASTPIX trigger
+    with different association cuts
+  \item
+    Maps of track intercepts with associated cluster
+  \item
+    Maps of cluster size, seed pixel ToT, cluster ToT
+  \item
+    In-pixel versions of 2D histograms for tracks in ROI
+  \end{itemize}
+\item
+  1D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Histograms of cluster size, seed pixel ToT, cluster ToT
+  \item
+    Various histograms for data decoding inefficiencies
+  \end{itemize}
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[AnalysisFASTPIX]
+time_cut_deadtime = 5us
+\end{lstlisting}

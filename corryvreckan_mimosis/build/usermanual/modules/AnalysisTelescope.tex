@@ -1,0 +1,66 @@
+\hypertarget{analysistelescope}{%
+\section{AnalysisTelescope}\label{analysistelescope}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}})\\
+\textbf{Module Type}: \emph{GLOBAL}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module produces reference histograms for the telescope performance
+used for tracking. It produces local and global biased residuals for
+each of the telescope planes, and if Monte Carlo information is
+available, calculates the residuals between track and Monte Carlo
+particle.
+
+Furthermore, the telescope resolution at the position of the DUT
+detector is plotted if Monte Carlo information is available. The Monte
+Carlo particle position is compared with the track interception with the
+DUT.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!chi2ndof\_cut!}: Track chi2/ndf for the track
+  to be taken into account. Tracks with a larger value are discarded.
+  Default value is \passthrough{\lstinline!3!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For the DUT, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Telescope resolution at position of DUT
+\end{itemize}
+
+For each detector participating in tracking, the following plots are
+produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Biased local and global track residuals, in X and Y
+\item
+  Local and global residuals with track and Monte Carlo particle, in X
+  and Y
+\item
+  Time difference between seed pixel and other pixels in a cluster for
+  different cluster sizes and vs.~the pixel charge
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[NAME]
+chi2ndof_cut = 3
+\end{lstlisting}

@@ -1,0 +1,81 @@
+\hypertarget{treewriterdut}{%
+\section{TreeWriterDUT}\label{treewriterdut}}
+
+\textbf{Maintainer}: Morag Williams
+(\href{mailto:morag.williams@cern.ch}{\nolinkurl{morag.williams@cern.ch}})\\
+\textbf{Module Type}: \emph{DUT}\\
+\textbf{Detector Type}: \emph{all}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module writes out data from a Timepix3 DUT for timing analysis. The
+output ROOT tree contains data in branches. This is intended for
+analysis of the timing capabilities of Timepix3 devices of different
+thicknesses.
+
+For each track associated DUT \passthrough{\lstinline!cluster!} object
+the following information is written out:
+
+\begin{itemize}
+\tightlist
+\item
+  Event ID
+\item
+  Size in X
+\item
+  Size in Y
+\item
+  Number of pixels in the cluster
+\end{itemize}
+
+For each \passthrough{\lstinline!pixel!} object in an associated
+\passthrough{\lstinline!cluster!} the following information is written
+out:
+
+\begin{itemize}
+\tightlist
+\item
+  X position
+\item
+  Y position
+\item
+  ToT
+\item
+  ToA
+\end{itemize}
+
+For each \passthrough{\lstinline!track!} with associated DUT
+\passthrough{\lstinline!clusters!} the following information is written
+out:
+
+\begin{itemize}
+\tightlist
+\item
+  Intercept with the DUT (3D position vector)
+\end{itemize}
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!file\_name!}: Name of the data file to create,
+  relative to the output directory of the framework. The file extension
+  \passthrough{\lstinline!.root!} will be appended if not present.
+  Default value is \passthrough{\lstinline!outputTuples.root!}.
+\item
+  \passthrough{\lstinline!tree\_name!}: Name of the tree inside the
+  output ROOT file. Default value is \passthrough{\lstinline!tree!}.
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[TreeWriterDUT]
+file_name = "myOutputFile.root"
+tree_name = "myTree"
+\end{lstlisting}

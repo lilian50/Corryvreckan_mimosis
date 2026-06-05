@@ -1,0 +1,206 @@
+\hypertarget{onlinemonitor}{%
+\section{OnlineMonitor}\label{onlinemonitor}}
+
+\textbf{Maintainer}: Daniel Hynds
+(\href{mailto:daniel.hynds@cern.ch}{\nolinkurl{daniel.hynds@cern.ch}}),
+Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}})\\
+\textbf{Module Type}: \emph{GLOBAL}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module opens a GUI to monitor the progress of the reconstruction.
+Since Linux allows concurrent (reading) file access, this can already be
+started while a run is recorded to disk and thus serves as an online
+monitoring tool during data taking. A set of canvases is available to
+display a variety of information ranging from hitmaps and basic
+correlation plots to more advances results such as tracking quality and
+track angles. The plots on each of the canvases contain real time data,
+automatically updated every \passthrough{\lstinline!update!} events.
+
+The displayed plots and their source can be configured via the framework
+configuration file. For plots from clustering and tracking modules, the
+module name can be specified to display standard plots of the
+corresponding module. In addition, overruling the standard plot
+configuration, each canvas can be configured via a matrix containing the
+path of the plot and its plotting options in each row, e.g.
+
+\begin{lstlisting}
+dut_plots =  [["EventLoaderEUDAQ2/%DUT%/hitmap", "colz"],
+             ["EventLoaderEUDAQ2/%DUT%/hPixelRawValues", "log"]]
+\end{lstlisting}
+
+The allowed plotting options comprise all drawing options offered by
+ROOT. In addition, the \passthrough{\lstinline!log!} keyword is
+supported, which switches the Y axis of the respective plot to a
+logarithmic scale.
+
+Several keywords can be used in the plot path, which are parsed and
+interpreted by the OnlineMonitor module:
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!\%DETECTOR\%!}: If this keyword is found, the
+  plot is added for each of the available detectors by replacing the
+  keyword with the respective detector name.
+\item
+  \passthrough{\lstinline!\%DUT\%!}: This keyword is replaced by the
+  value of the \passthrough{\lstinline!DUT!} configuration key of the
+  framework.
+\item
+  \passthrough{\lstinline!\%REFERENCE\%!}: This keyword is replaced by
+  the vale of the \passthrough{\lstinline!reference!} configuration key
+  of the framework.
+\end{itemize}
+
+The ``corryvreckan'' namespace is not required to be added to the plot
+path.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\hypertarget{general-parameters}{%
+\paragraph{General parameters}\label{general-parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!update!}: Number of events after which to
+  update, defaults to \passthrough{\lstinline!500!}.
+\item
+  \passthrough{\lstinline!canvas\_title!}: Title of the GUI window to be
+  shown, defaults to
+  \passthrough{\lstinline!Corryvreckan Testbeam Monitor!}. This
+  parameter can be used to e.g.~display the current run number in the
+  window title.
+\item
+  \passthrough{\lstinline!ignore\_aux!}: With this boolean variable set,
+  detectors with \passthrough{\lstinline!auxiliary!} roles are ignored
+  and none of their histograms are added to the UI. Defaults to
+  \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!clustering\_module!}: Module for which the
+  standard clustering plots are selected. Defaults to
+  \passthrough{\lstinline!Clustering4D!}.
+\item
+  \passthrough{\lstinline!tracking\_module!}: Module for which the
+  standard tracking plots are selected. Defaults to
+  \passthrough{\lstinline!Tracking4D!}.
+\end{itemize}
+
+\hypertarget{canvas-parameters}{%
+\paragraph{Canvas parameters}\label{canvas-parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!overview!}: List of plots to be placed on the
+  ``Overview'' canvas of the online monitor. The list of plots created
+  in the default configuration is listed below.
+\item
+  \passthrough{\lstinline!dut\_plots!}: List of plots to be placed on
+  the ``DUTs'' canvas of the online monitor. By default, this canvas
+  contains plots collected from the
+  \passthrough{\lstinline!EventLoaderEUDAQ2!} as well as the
+  \passthrough{\lstinline!AnalysisDUT!} modules for the each configured
+  DUT. This canvas should be customized for the respective DUT.
+\item
+  \passthrough{\lstinline!hitmaps!}: List of plots to be placed on the
+  ``Hitmaps'' canvas of the online monitor. By default, this canvas
+  displays \passthrough{\lstinline!Correlations/\%DETECTOR\%/hitmap!}
+  for all detectors.
+\item
+  \passthrough{\lstinline!tracking!}: List of plots to be placed on the
+  ``Tracking'' canvas of the online monitor. The list of plots created
+  in the default configuration is listed below.
+\item
+  \passthrough{\lstinline!residuals!}: List of plots to be placed on the
+  ``Residuals'' canvas of the online monitor. By default, this canvas
+  displays \passthrough{\lstinline!Tracking4D/\%DETECTOR\%/residualsX!}
+  for all detectors.
+\item
+  \passthrough{\lstinline!correlation\_x!}: List of plots to be placed
+  on the ``CorrelationX'' canvas of the online monitor. By default, this
+  canvas displays
+  \passthrough{\lstinline!Correlations/\%DETECTOR\%/correlationX!} for
+  all detectors.
+\item
+  \passthrough{\lstinline!correlation\_y!}: List of plots to be placed
+  on the ``CorrelationY'' canvas of the online monitor. By default, this
+  canvas displays
+  \passthrough{\lstinline!Correlations/\%DETECTOR\%/correlationY!} for
+  all detectors.
+\item
+  \passthrough{\lstinline!correlation\_x2d!}: List of plots to be placed
+  on the ``CorrelationX2D'' canvas of the online monitor. By default,
+  this canvas displays
+  \passthrough{\lstinline!Correlations/\%DETECTOR\%/correlationX\_2Dlocal!}
+  for all detectors.
+\item
+  \passthrough{\lstinline!correlation\_y2d!}: List of plots to be placed
+  on the ``CorrelationY2D'' canvas of the online monitor. By default,
+  this canvas displays
+  \passthrough{\lstinline!Correlations/\%DETECTOR\%/correlationY\_2Dlocal!}
+  for all detectors.
+\item
+  \passthrough{\lstinline!charge\_distributions!}: List of plots to be
+  placed on the ``ChargeDistributions'' canvas of the online monitor. By
+  default, this canvas displays
+  \passthrough{\lstinline!Clustering4D/\%DETECTOR\%/clusterCharge!} for
+  all detectors.
+\item
+  \passthrough{\lstinline!event\_times!}: List of plots to be placed on
+  the ``EventTimes'' canvas of the online monitor. By default, this
+  canvas displays
+  \passthrough{\lstinline!Correlations/\%DETECTOR\%/eventTimes!} for all
+  detectors.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+The following plots are displayed by default (can be configured):
+
+\begin{itemize}
+\tightlist
+\item
+  Overview canvas:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Histogram of the cluster ToT of reference plane
+  \item
+    2D hit map of reference plane
+  \item
+    Histogram of the residual in X of reference plane
+  \end{itemize}
+\item
+  Tracking canvas:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Histogram of the track \(\chi^2\)
+  \item
+    Histogram of the track angle in X
+  \end{itemize}
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[OnlineMonitor]
+update = 200
+clustering_module = "ClusteringSpatial"
+dut_plots = [["EventLoaderEUDAQ2/%DUT%/hitmap", "colz"],
+             ["EventLoaderEUDAQ2/%DUT%/hPixelTimes"],
+             ["EventLoaderEUDAQ2/%DUT%/hPixelRawValues"],
+             ["EventLoaderEUDAQ2/%DUT%/pixelMultiplicity", "log"],
+             ["AnalysisDUT/clusterChargeAssociated"],
+             ["AnalysisDUT/associatedTracksVersusTime"]]
+\end{lstlisting}

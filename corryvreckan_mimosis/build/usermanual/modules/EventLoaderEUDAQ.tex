@@ -1,0 +1,115 @@
+\hypertarget{eventloadereudaq}{%
+\section{EventLoaderEUDAQ}\label{eventloadereudaq}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}})\\
+\textbf{Module Type}: \emph{GLOBAL}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module allows data recorded by EUDAQ and stored in the EUDAQ-native
+raw format to be read into Corryvreckan. The EUDAQ decoder plugins are
+used to transform the data into the
+\passthrough{\lstinline!StandardPlane!} event type before storing the
+individual \passthrough{\lstinline!Pixel!} objects on the Corryvreckan
+clipboard.
+
+The detector IDs are taken from the plane name and IDs, two possible
+naming options for Corryvreckan are available: When setting
+\passthrough{\lstinline!long\_detector\_id = true!}, the name of the
+sensor plane and the ID are used in the form
+\passthrough{\lstinline!<name>\_<ID>!}, while only the ID is used
+otherwise as \passthrough{\lstinline!plane<ID>!}. Only detectors listed
+in the Corryvreckan geometry are decoded and stored, data from other
+detectors available in the same EUDAQ event are ignored.
+
+Sometimes the user would like to give detectors different names in
+Corryvreckan than provided by EUDAQ, or EUDAQ stores plane IDs in the
+data file which are incompatible with Corryvreckan configuration section
+headers. In this case, the \passthrough{\lstinline!remap\_detectors!}
+parameter can be used to assign new names to the individual EUDAQ plane
+IDs. The parameter is a 2D matrix, with two entries per row, the first
+being the EUDAQ plane ID and the second the desired Corryvreckan name of
+the detector. For example:
+
+\begin{lstlisting}
+remap_detectors = [["USBPIX_GEN3_BOARD_-1_22", "FEI4"]]
+\end{lstlisting}
+
+would rename a EUDAQ plane called
+\passthrough{\lstinline!USBPIX\_GEN3\_BOARD\_-1\_22!}, incompatible with
+the Corryvreckan configuration, to a simple
+\passthrough{\lstinline!FEI4!}.
+
+This module is able to process multiple runs sequentially if all the
+devices were integrated with EUDAQ in the data-taking. This is an
+important limitation preventing to add data from other devices via
+different event loaders, as the event building algorithm of Corryvreckan
+will add the data into the Event if it matches either the timestamps or
+trigger IDs. However, EUDAQv1.x support stopped some years ago, and this
+module is a bit outdated: right now is defining the Corryvreckan Event
+using hardcoded timestamps in the
+\href{https://gitlab.cern.ch/corryvreckan/corryvreckan/-/blob/master/src/modules/EventLoaderEUDAQ/EventLoaderEUDAQ.cpp\#L140-143}{code}
+and therefore, it is impossible to include any device from a different
+event loader.
+
+\hypertarget{requirements}{%
+\subsubsection{Requirements}\label{requirements}}
+
+This module requires an installation of
+\href{https://github.com/eudaq/eudaq}{EUDAQ 1.x}. The installation path
+should be set as environment variable via
+
+\begin{lstlisting}[language=bash]
+export EUDAQPATH=/path/to/eudaq
+\end{lstlisting}
+
+for CMake to find the library link against and headers to include.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!file\_name!}: File name(s) of the EUDAQ raw
+  data file(s). At least one file is mandatory.
+\item
+  \passthrough{\lstinline!long\_detector\_id!}: Boolean switch to
+  configure using the long or short detector ID in Corryvreckan,
+  defaults to \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!remap\_detectors!}: Matrix to map EUDAQ plane
+  IDs to Corryvreckan detector names.
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[EventLoaderEUDAQ]
+file_names = "rawdata/eudaq/run020808.raw"
+long_detector_id = true
+\end{lstlisting}
+
+If all the devices were integrated in EUDAQ: you can process multiple
+files at once:
+
+\begin{lstlisting}
+[EventLoaderEUDAQ]
+file_names = "rawdata/eudaq/run020808.raw","rawdata/eudaq/run020810.raw"
+long_detector_id = true
+\end{lstlisting}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each detector the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D hitmaps on pixel-level
+\end{itemize}

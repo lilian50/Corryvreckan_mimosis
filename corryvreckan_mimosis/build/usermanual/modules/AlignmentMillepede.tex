@@ -1,0 +1,79 @@
+\hypertarget{alignmentmillepede}{%
+\section{AlignmentMillepede}\label{alignmentmillepede}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}})\\
+\textbf{Module Type}: \emph{GLOBAL}\\
+\textbf{Status}: Work in progress
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This implementation of the Millepede module has been taken from the
+\href{https://gitlab.cern.ch/lhcb/Kepler}{Kepler framework} used for
+test beam data analysis within the LHCb collaboration. It has been
+written by Christoph Hombach and has seen contributions from Tim Evans
+and Heinrich Schindler. This version is adapted to the Corryvreckan
+framework.
+
+The Millepede algorithm allows a simultaneous fit of both the tracks and
+the alignment constants.
+
+The modules stops if the convergence, i.e.~the absolute sum of all
+corrections over the total number of parameters, is smaller than the
+configured value.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!exclude\_dut!} : Exclude the DUT from the
+  alignment procedure. Default value is \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!iterations!}: Number of times the chosen
+  alignment method is to be iterated. Default value is
+  \passthrough{\lstinline!3!}.
+\item
+  \passthrough{\lstinline!dofs!}: Degrees of freedom to be aligned. This
+  parameter should be given as vector of six boolean values for the
+  parameters ``Translation X'', ``Translation Y'', ``Translation Z'',
+  ``Rotation X'', ``Rotation Y'' and ``Rotation Z''. The default setting
+  is an alignment of all parameters except for ``Translation Z'',
+  i.e.~\passthrough{\lstinline!dofs = true, true, false, true, true, true!}.
+\item
+  \passthrough{\lstinline!residual\_cut!}: Residual cut to reject a
+  track as an outlier. Default value is
+  \passthrough{\lstinline!0.05mm!};
+\item
+  \passthrough{\lstinline!residual\_cut\_init!}: Initial residual cut
+  for outlier rejection in the first iteration. This value is applied
+  for the first iteration and replaced by
+  \passthrough{\lstinline!residual\_cut!} thereafter. Default value is
+  \passthrough{\lstinline!0.6mm!}.
+\item
+  \passthrough{\lstinline!number\_of\_stddev!}: Cut to reject track
+  candidates based on their Chi2/ndof value. Default value is
+  \passthrough{\lstinline!0!}, i.e.~the feature is disabled.
+\item
+  \passthrough{\lstinline!sigmas!}: Uncertainties for each of the
+  alignment parameters described above, in their respective units.
+  Defaults to
+  \passthrough{\lstinline!50um, 50um, 50um, 0.005rad, 0.005rad, 0.005rad!}.
+\item
+  \passthrough{\lstinline!convergence!}: Convergence value at which the
+  module stops iterating. It is defined as the sum of all residuals
+  divided by the number of free parameters. Default value is
+  \passthrough{\lstinline!10e-5!}.
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[AlignmentMillepede]
+iterations = 10
+dofs = true, true, false, true, true, true
+exclude_dut = false
+\end{lstlisting}

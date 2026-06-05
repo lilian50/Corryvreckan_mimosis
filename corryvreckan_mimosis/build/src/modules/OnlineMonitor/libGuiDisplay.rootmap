@@ -1,0 +1,6 @@
+{ decls }
+namespace corryvreckan {  }
+
+[ libGuiDisplay.so ]
+# List of selected classes
+class corryvreckan::GuiDisplay

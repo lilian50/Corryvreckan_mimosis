@@ -1,0 +1,46 @@
+\hypertarget{analysistimingfastpix}{%
+\section{AnalysisTimingFASTPIX}\label{analysistimingfastpix}}
+
+\textbf{Maintainer}: Eric Buschmann (eric.buschmann@cern.ch)
+\textbf{Module Type}: \emph{DUT} \textbf{Status}: Immature
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module performs a timing analysis of FASTPIX data using waveforms
+from a fast timing reference. A basic timing analysis without timewalk
+correction is performed and detailed timing information is written to a
+ROOT tree which can be used to extract and apply the timewalk
+correction.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!chi2ndof\_cut!}: Acceptance criterion for the
+  maximum telescope tracks chi2/ndf, defaults to a value of
+  \passthrough{\lstinline!3!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each detector the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  1D histogram of time residuals for pixels inside the matrix and on the
+  edge
+\item
+  2D histogram of FASTPIX timing vs reference
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[AnalysisTimingFASTPIX]
+\end{lstlisting}

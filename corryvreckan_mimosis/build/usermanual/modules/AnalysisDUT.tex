@@ -1,0 +1,137 @@
+\hypertarget{analysisdut}{%
+\section{AnalysisDUT}\label{analysisdut}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}})\\
+\textbf{Module Type}: \emph{DUT}\\
+\textbf{Detector Type}: \emph{all}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+Generic analysis module for all types of detectors. Produces a number of
+commonly used plots to gauge detector performance and allows to discard
+tracks based on their chi2/ndf value. If a region of interest (ROI) is
+defined for the detector under investigation, only tracks from within
+this region are evaluated, all others are discarded. Tracks going
+through pixels neighboring a masked pixel are ignored when
+\passthrough{\lstinline!ignore\_neighbors\_masked!} is set to
+\passthrough{\lstinline!true!} to avoid contamination.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!time\_cut\_frameedge!}: Parameter to discard
+  telescope tracks at the frame edges (start and end of the current
+  CLICpix2 frame). Defaults to \passthrough{\lstinline!20ns!}.
+\item
+  \passthrough{\lstinline!spatial\_cut\_sensoredge!}: Parameter to
+  discard telescope tracks at the sensor edges in fractions of pixel
+  pitch. Defaults to \passthrough{\lstinline!0.5!}.
+\item
+  \passthrough{\lstinline!ignore\_neighbors\_masked!}: Boolean so select
+  whether to exclude tracks which go through neighbors of masked pixels
+  to avoid influencing their efficiency. Defaults to
+  \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!chi2ndof\_cut!}: Acceptance criterion for the
+  maximum telescope tracks chi2/ndf, defaults to a value of
+  \passthrough{\lstinline!3!}.
+\item
+  \passthrough{\lstinline!use\_closest\_cluster!}: If
+  \passthrough{\lstinline!true!} the cluster with the smallest distance
+  to the track is used if a track has more than one associated cluster.
+  If \passthrough{\lstinline!false!}, loop over all associated clusters.
+  Defaults to \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!n\_time\_bins!}: Number of bins in the time
+  residual and correlation histograms. Defaults to
+  \passthrough{\lstinline!20000!}.
+\item
+  \passthrough{\lstinline!time\_binning!}: Bin width in the time
+  residual and correlation histograms. Defaults to
+  \passthrough{\lstinline!0.1ns!}.
+\item
+  \passthrough{\lstinline!n\_charge\_bins!}: Number of bins for charge
+  in histograms. Defaults to \passthrough{\lstinline!1000!}.
+\item
+  \passthrough{\lstinline!charge\_histo\_range!}: Axis range for charge
+  axes in histograms. Defaults to \passthrough{\lstinline!1000!}.
+\item
+  \passthrough{\lstinline!n\_raw\_bins!}: Number of bins for pixel raw
+  values in histograms. Defaults to n\_charge\_bins if not specified.
+\item
+  \passthrough{\lstinline!raw\_histo\_range!}: Axis range for pixel raw
+  values axes in histograms. Defaults to charge\_histo\_range if not
+  specified.
+\item
+  \passthrough{\lstinline!correlations!}: If
+  \passthrough{\lstinline!true!}, correlation plots between all (before
+  and after applying cuts) tracks and all clusters on the DUT
+  (i.e.~associated + non-associated) are created. Defaults to
+  \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!inpixel\_bin\_size!}: The bin size for inpixel
+  plots. Different bin sizes can be set for the x and y axis. Defaults
+  to \passthrough{\lstinline!0.5um!}, \passthrough{\lstinline!0.5um!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For the DUT, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Maps of the position, size, and charge/raw value of associated
+    clusters
+  \item
+    Maps of all pixels of associated clusters
+  \item
+    Maps of the in-pixel efficiencies in local/global coordinates
+  \item
+    Maps of matched/non-matched track positions
+  \item
+    Maps of cluster/seed charge vs.~row
+  \item
+    Maps of in-pixel time/spatial resolution, mean time delay
+  \end{itemize}
+\item
+  1D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Histograms of the cluster size of associated clusters in X/Y
+  \item
+    Histogram of the charge/raw values of associated clusters
+  \item
+    Various histograms for track residuals and correlations for
+    different cluster sizes
+  \item
+    Histograms of pixel timestamp minus seed pixel timestamp for
+    different cluster sizes
+  \item
+    Profiles of cluster charge vs.~column/row
+  \end{itemize}
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[AnalysisDUT]
+time_cut_frameedge = 50ns
+chi2ndof_cut = 5.
+use_closest_cluster = false
+\end{lstlisting}

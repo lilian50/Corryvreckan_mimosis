@@ -1,0 +1,89 @@
+\hypertarget{eventloaderclicpix2}{%
+\section{EventLoaderCLICpix2}\label{eventloaderclicpix2}}
+
+\textbf{Maintainer}: Daniel Hynds
+(\href{mailto:daniel.hynds@cern.ch}{\nolinkurl{daniel.hynds@cern.ch}}),
+Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}}),
+Morag Williams
+(\href{mailto:morag.williams@cern.ch}{\nolinkurl{morag.williams@cern.ch}})\\
+\textbf{Module Type}: \emph{DETECTOR}\\
+\textbf{Detector Type}: \emph{CLICpix2}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module reads in data for a CLICpix2 device from an input file. This
+module always attempts to define the current event on the clipboard
+using the begin and end of the shutter read from data. Thus, this module
+can only be used as the first event loader module in the reconstruction
+chain.
+
+The module opens and reads one data file in the specified input
+directory. The input directory is searched for a data file with the file
+extension \passthrough{\lstinline!.raw!} and a pixel matrix
+configuration file required for decoding with the file extension
+\passthrough{\lstinline!.cfg!} and a name starting with
+\passthrough{\lstinline!matrix!}. The data is decoded using the CLICpix2
+data decoder shipped with the Peary DAQ framework. For each pixel hit,
+the detectorID, the pixel's column and row address as well as ToT and
+ToA values are stored, depending on their availability from data. If no
+ToA information is available, the pixel timestamp is set to the center
+of the frame. +The shutter rise and fall time information are used to
+set the current time and event length as described above.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!input\_directory!}: Path to the directory
+  containing the \passthrough{\lstinline!.csv!} file. This path should
+  lead to the directory above the CLICpix directory, as this string is
+  added onto the input directory in the module.
+\item
+  \passthrough{\lstinline!discard\_zero\_tot!}: Discard all pixel hits
+  with a ToT value of zero. Defaults to \passthrough{\lstinline!false!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each detector, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Hit map
+  \item
+    Maps of masked pixels
+  \item
+    Maps of pixel ToT vs.~ToA
+  \end{itemize}
+\item
+  1D histograms:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Histograms of the pixel ToT, ToA, and particle count (if values are
+    available)
+  \item
+    Histogram of the pixel multiplicity
+  \end{itemize}
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[EventLoaderCLICpix2]
+input_directory = /user/data/directory
+\end{lstlisting}

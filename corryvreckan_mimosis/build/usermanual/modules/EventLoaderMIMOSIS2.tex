@@ -1,0 +1,89 @@
+\hypertarget{eventloadermimosis2}{%
+\section{EventLoaderMIMOSIS2}\label{eventloadermimosis2}}
+
+\textbf{Maintainer}: Ajit Kumar
+(\href{mailto:a.kumar@physik.uni-frankfurt.de}{\nolinkurl{a.kumar@physik.uni-frankfurt.de}})
+\textbf{Module Type}: \emph{DETECTOR} \textbf{Status}: WIP
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+Event loader for MIMOSIS2/21 data using the TAF decoder provided through
+\passthrough{\lstinline!mimo\_daq\_lib!}. This module \textbf{requires}
+the TAF library and is disabled by default unless explicitly enabled at
+configure time. This module reads \passthrough{\lstinline!.bin!} data
+via the TAF decoder and converts it to Corryvreckan pixel objects.
+
+\hypertarget{prerequisites}{%
+\subsubsection{Prerequisites}\label{prerequisites}}
+
+\begin{itemize}
+\tightlist
+\item
+  TAF built and installed with \passthrough{\lstinline!libTAF.so!}
+  exposing the \passthrough{\lstinline!mimo\_daq\_lib!} symbols.
+\item
+  Set one of the following before configuring Corryvreckan so CMake can
+  find TAF:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \passthrough{\lstinline!cmake -DMIMODAQ\_LIB\_INCLUDE\_DIR=/path/to/taf/code/include -DTAF\_LIBRARY=/path/to/taf/bin/lib/libTAF.so ../!}
+  \end{itemize}
+\item
+  The TAF run configuration
+  (\passthrough{\lstinline!RUN\_<run>\_CONF.bin!}) and raw data
+  (\passthrough{\lstinline!RUN\_<run>\_RD\_<id>.bin!}) must be present.
+\end{itemize}
+
+\hypertarget{building}{%
+\subsubsection{Building}\label{building}}
+
+With the environment variables above set, reconfigure and build
+Corryvreckan:
+
+\begin{lstlisting}[language=bash]
+cd build
+cmake -DBUILD_EventLoaderMIMOSIS2=ON -DMIMODAQ_LIB_INCLUDE_DIR=/path/to/taf/code/include -DTAF_LIBRARY=/path/to/taf/bin/lib/libTAF.so ../
+make -j$(nproc)
+make install
+\end{lstlisting}
+
+Check the CMake output for
+\passthrough{\lstinline!EventLoaderMIMOSIS2: using TAF library!}. If TAF
+is not found while the module is enabled, configuration will fail.
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+Per sensor: - Hit map (col vs row) - Hits per frame, hits per event -
+Pixel time relative to event start - Hits vs absolute time - Hits per
+frame vs frame index (2D) - Column vs frame index; row vs frame index
+
+Run summaries: - Frames per sensor (1D) - Hits per sensor (1D)
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[EventLoaderMIMOSIS2]
+# Path to the run configuration produced by the DAQ
+run_conf_file = "/data/MIMOSIS/RUN_*_CONF.bin"
+
+# Sensor mapping (order must match the DAQ layout)
+n_sensors   = 6
+sensor_map  = "MIMOSIS21_0,MIMOSIS21_1,MIMOSIS21_2,MIMOSIS21_3,MIMOSIS21_4,MIMOSIS21_5"
+
+# Frame timing (5 µs example)
+frame_time  = 5000ns
+time_offset = 0ns
+
+# Decoder options
+msis_version = 21       # 1, 2, or 21
+\end{lstlisting}
+
+Notes: - The module is TAF-only and must be enabled explicitly with
+\passthrough{\lstinline!-DBUILD\_EventLoaderMIMOSIS2=ON!}. -
+\passthrough{\lstinline!msis\_version!} should match your data taking
+(21 for MIMOSIS2.1).

@@ -1,0 +1,37 @@
+{ decls }
+namespace std {  }
+namespace corryvreckan {  }
+namespace ROOT { namespace Math {  } }
+namespace ROOT { namespace Math { template <typename T> class Cartesian2D; } }
+namespace ROOT { namespace Math { class DefaultCoordinateSystemTag; } }
+namespace ROOT { namespace Math { template <typename CoordSystem, typename Tag> class DisplacementVector2D; } }
+
+[ libCorryvreckanObjects.so ]
+# List of selected classes
+class ROOT::Math::Cartesian2D<unsigned int>
+class ROOT::Math::DisplacementVector2D<ROOT::Math::Cartesian2D<unsigned int>,ROOT::Math::DefaultCoordinateSystemTag>
+class ROOT::Math::DisplacementVector2D<ROOT::Math::Cartesian2D<unsigned int>,\
+ROOT::Math::DefaultCoordinateSystemTag>
+class corryvreckan::Cluster
+class corryvreckan::DigitizedWaveform
+class corryvreckan::Event
+class corryvreckan::GblTrack
+class corryvreckan::MCParticle
+class corryvreckan::Multiplet
+class corryvreckan::Object
+class corryvreckan::Object::BaseWrapper<corryvreckan::Cluster>
+class corryvreckan::Object::BaseWrapper<corryvreckan::Pixel>
+class corryvreckan::Object::BaseWrapper<corryvreckan::TimerSignal>
+class corryvreckan::Object::PointerWrapper<corryvreckan::Cluster>
+class corryvreckan::Object::PointerWrapper<corryvreckan::Pixel>
+class corryvreckan::Object::PointerWrapper<corryvreckan::TimerSignal>
+class corryvreckan::Pixel
+class corryvreckan::StraightLineTrack
+class corryvreckan::TimerSignal
+class corryvreckan::Track
+class corryvreckan::Track::Plane
+class corryvreckan::Waveform
+class vector<corryvreckan::Object*>
+header GblTrack.hpp
+header Multiplet.hpp
+header StraightLineTrack.hpp

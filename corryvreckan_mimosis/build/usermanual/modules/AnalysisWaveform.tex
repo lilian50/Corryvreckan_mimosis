@@ -1,0 +1,127 @@
+\hypertarget{analysiswaveform}{%
+\section{AnalysisWaveform}\label{analysiswaveform}}
+
+\textbf{Maintainer}: Jona Dilg
+(\href{mailto:jona.dilg@uzh.ch}{\nolinkurl{jona.dilg@uzh.ch}}), Finn
+King (\href{mailto:finn.king@desy.de}{\nolinkurl{finn.king@desy.de}})
+\textbf{Module Type}: \emph{DUT} \textbf{Detector Type}: \emph{ALL}
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+Analysis module for detectors providing a waveform. The waveform
+parameters are evaluated in the
+\passthrough{\lstinline!WaveformDigitizer!} module, which thus needs to
+be used before. This module plots the waveform parameters after
+association of the corresponding clusters to tracks, allows applying
+track-based selection criteria, and investigation of the parameters as a
+function of e.g., in-pixel position.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  Selections:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \passthrough{\lstinline!time\_cut\_frameedge!}: Parameter to discard
+    telescope tracks at the frame edges (start and end of the current
+    CLICpix2 frame). Defaults to \passthrough{\lstinline!20ns!}.
+  \item
+    \passthrough{\lstinline!spatial\_cut\_sensoredge!}: Parameter to
+    discard telescope tracks at the sensor edges in fractions of pixel
+    pitch. Defaults to \passthrough{\lstinline!0.5!}.
+  \item
+    \passthrough{\lstinline!ignore\_neighbors\_masked!}: Boolean, to
+    select whether to exclude tracks which go through neighbors of
+    masked pixels to avoid influencing their efficiency. Defaults to
+    \passthrough{\lstinline!true!}.
+  \item
+    \passthrough{\lstinline!chi2ndof\_cut!}: Acceptance criterion for
+    the maximum telescope tracks chi2/ndf, defaults to a value of
+    \passthrough{\lstinline!3!}.
+  \item
+    \passthrough{\lstinline!use\_closest\_cluster!}: If
+    \passthrough{\lstinline!true!} the cluster with the smallest
+    distance to the track is used if a track has more than one
+    associated cluster. If \passthrough{\lstinline!false!}, loop over
+    all associated clusters. Defaults to \passthrough{\lstinline!true!}.
+  \item
+    \passthrough{\lstinline!inpixel\_bin\_size!}: The bin size for in
+    pixel plots. Different bin sizes can be set for the x- and y-axis.
+    Defaults to \passthrough{\lstinline!0.5um!},
+    \passthrough{\lstinline!0.5um!}.
+  \end{itemize}
+\item
+  Histogram ranges:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \passthrough{\lstinline!hist\_range\_baseline!}: Range for the
+    histogram of the baseline position. Defaults to
+    \passthrough{\lstinline!-0.5!}, \passthrough{\lstinline!0.5!}.
+  \item
+    \passthrough{\lstinline!hist\_range\_amplitude!}: Range for the
+    histogram of the amplitude. Defaults to
+    \passthrough{\lstinline!-0.1!}, \passthrough{\lstinline!0.5!}.
+  \item
+    \passthrough{\lstinline!hist\_range\_charge!}: Range for the
+    histogram of the charge. Defaults to \passthrough{\lstinline!0!},
+    \passthrough{\lstinline!5000!}.
+  \item
+    \passthrough{\lstinline!hist\_range\_ToA!}: Range for the histogram
+    of the time of arrival. Defaults to
+    \passthrough{\lstinline!-600ns!}, \passthrough{\lstinline!300ns!}.
+  \item
+    \passthrough{\lstinline!hist\_range\_ToT!}:\_Range for the histogram
+    of the time over threshold. Defaults to
+    \passthrough{\lstinline!0ns!}, \passthrough{\lstinline!600ns!}.
+  \item
+    \passthrough{\lstinline!hist\_range\_risetime!}: Range for the
+    histogram of the rise time. Defaults to
+    \passthrough{\lstinline!0ns!}, \passthrough{\lstinline!300ns!}.
+  \item
+    \passthrough{\lstinline!hist\_range\_noiseStdDev!}: Range for the
+    histogram of the noise. Defaults to \passthrough{\lstinline!0!},
+    \passthrough{\lstinline!200!}.
+  \end{itemize}
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+\begin{itemize}
+\tightlist
+\item
+  1D histograms of the baseline, amplitude, charge, ToA, ToT, rise time,
+  and noise.
+\item
+  2D histograms of selected pairs, e.g.~ToA vs.~charge.
+\item
+  1D profiles of the rise time as a function of the x-, and y-position,
+  the column and the row index.
+\item
+  2D profiles of most of the above-mentioned properties as a function of
+  the (in-pixel) track position.
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[AnalysisWaveform]
+log_level = WARNING
+name = "DSO9254A_0"
+
+chi2ndof_cut = 5
+spatial_cut_sensoredge = 0
+time_cut_frameedge = 0ns
+
+hist_range_charge = 0, 11222
+\end{lstlisting}

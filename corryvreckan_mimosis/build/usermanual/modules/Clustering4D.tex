@@ -1,0 +1,111 @@
+\hypertarget{clustering4d}{%
+\section{Clustering4D}\label{clustering4d}}
+
+\textbf{Maintainer}: Daniel Hynds
+(\href{mailto:daniel.hynds@cern.ch}{\nolinkurl{daniel.hynds@cern.ch}})\\
+\textbf{Module Type}: \emph{DETECTOR}\\
+\textbf{Detector Type}: \emph{all}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module performs clustering for detectors with valid individual hit
+timestamps. The clustering method is either an arithmetic mean or a a
+charge-weighted centre-of-gravity calculation, using a positional cut
+and a timing cut on proximity. If the pixel information is binary
+(i.e.~no valid charge-equivalent information is available), the
+arithmetic mean is calculated for the position. Also, if one pixel of a
+cluster has charge zero, the arithmetic mean is calculated even if
+charge-weighting is selected because it is assumed that the zero-reading
+is false and does not to represent a low charge but an unknown value.
+Thus, the arithmetic mean is safer.
+
+Split clusters can be recovered using a larger search radius for
+neighboring pixels. Their width is defined as the maximum extent in
+column/row direction, i.e.~a cluster of pixels (1,10), (1,12) would have
+a column width of 1 and a row width of 3.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!time\_cut\_rel!}: Number of standard
+  deviations the \passthrough{\lstinline!time\_resolution!} of the
+  detector plane will be multiplied by. This value is then used as the
+  maximum time difference allowed between pixels for association to a
+  cluster. By default, a relative time cut is applied. Absolute and
+  relative time cuts are mutually exclusive. Defaults to
+  \passthrough{\lstinline!10.0!}.
+\item
+  \passthrough{\lstinline!time\_cut\_abs!}: Specifies an absolute value
+  for the maximum time difference allowed between pixels for association
+  to a cluster. Absolute and relative time cuts are mutually exclusive.
+  No default value.
+\item
+  \passthrough{\lstinline!neighbor\_radius\_col!}: Search radius for
+  neighboring pixels in column direction, defaults to
+  \passthrough{\lstinline!1!} (do not allow split clusters)
+\item
+  \passthrough{\lstinline!neighbor\_radius\_row!}: Search radius for
+  neighboring pixels in row direction, defaults to
+  \passthrough{\lstinline!1!} (do not allow split clusters)
+\item
+  \passthrough{\lstinline!charge\_weighting!}: If true, calculate a
+  charge-weighted mean for the cluster centre. If false, calculate the
+  simple arithmetic mean. Defaults to \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!use\_earliest\_pixel!} : If
+  \passthrough{\lstinline!true!}, the pixel with the earliest timestamp
+  will be used to set the cluster timestamp. If
+  \passthrough{\lstinline!false!}, the pixel with the largest charge
+  will be used. Defaults to \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!reject\_by\_roi!}: If true, clusters
+  positioned outside the ROI set for the detector will be rejected.
+  Defaults to \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!output\_plots\_charge\_max!} : Set the x-axis
+  maximum of the cluster charge histogram, defaults to 50ke.
+\item
+  \passthrough{\lstinline!output\_plots\_charge\_bins!} : Set the number
+  of bins for the cluster charge histogram, defaults to 5000.
+\end{itemize}
+
+\hypertarget{plotting-parameters}{%
+\paragraph{Plotting parameters}\label{plotting-parameters}}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each detector the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Histograms for cluster size, seed charge, width (columns/X and rows/Y)
+\item
+  Cluster charge histogram for all clusters as well as 1-px, 2-px, 3-px
+  clusters
+\item
+  2D cluster positions in global coordinates
+\item
+  Cluster times
+\item
+  Cluster multiplicity
+\item
+  Cluster uncertainty
+\item
+  Time difference between seed pixel and other pixels in a cluster for
+  different cluster sizes and vs.~the pixel charge
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[Clustering4D]
+time_cut_rel = 3.0
+\end{lstlisting}

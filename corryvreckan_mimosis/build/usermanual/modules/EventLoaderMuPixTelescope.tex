@@ -1,0 +1,139 @@
+\hypertarget{eventloadermupixtelescope}{%
+\section{EventLoaderMuPixTelescope}\label{eventloadermupixtelescope}}
+
+\textbf{Maintainer}: Lennart Huth
+(\href{mailto:lennart.huth@desy.de}{\nolinkurl{lennart.huth@desy.de}})
+\textbf{Module Type}: \emph{DETECTOR} \textbf{Status}: Work in progress
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module reads in and converts data taken with the MuPix telescope or
+a single mupix plane. It requires one input file which contains the data
+of all planes used. The
+\passthrough{\lstinline!EventLoaderMuPixTelescope!} supports a list of
+sensors:
+
+\begin{itemize}
+\tightlist
+\item
+  MuPix8
+\item
+  MuPix9
+\item
+  MuPix10
+\item
+  MuPix11
+\item
+  TelePix2
+\item
+  ATLASPix3
+\item
+  all Run2020/21 sensors
+\item
+  (additional/ older sensors can be added on request)
+\end{itemize}
+
+The detector name in the geometry file is used to determine the tag
+which identifies the sensor in the datastream:
+
+{[}mydetetcor\_TAG{]}
+
+Everything behind the first \passthrough{\lstinline!\_!} is used as tag,
+if none found the tag is assumed to be the detector name. The correct
+type is given by the \passthrough{\lstinline!type!} in the geometry. It
+is assumed that the timestamp has 10bit and runs at a frequency of 125
+MHz (8ns bins)
+
+\hypertarget{event-definition}{%
+\subsubsection{Event definition}\label{event-definition}}
+
+\begin{itemize}
+\tightlist
+\item
+  Sorted telescope data: The loader can define its own events as the
+  full information of all systems is stored in an telescope event.
+\item
+  Unsorted telescope data: External event definition is required. This
+  has to be a \passthrough{\lstinline!Metronome!} (8192ns are
+  recommended to match the internal time structure) for standalone
+  telescope data. Otherwise any other event definition
+  (\passthrough{\lstinline!EventLoaderEUDAQ2!}
+  \passthrough{\lstinline!EventDefinitionM26!}) can be used.
+\end{itemize}
+
+\hypertarget{dependencies}{%
+\subsubsection{Dependencies}\label{dependencies}}
+
+This module requires a installation of the mupix8\_daq package that is
+used by the Mu3e pixel group to read out the sensors. This library is
+non-public. Authorized users can download it via
+https://bitbucket.org/mu3e/mupix8\_daq.git
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!input\_directory!}: Defines the input file. No
+  default.
+\item
+  \passthrough{\lstinline!run!}: 6 digit run number, with leading zeros
+  being automatically added, to open the data file with the standard
+  format
+  \passthrough{\lstinline!telescope\_run\_RUN.blck!}.\passthrough{\lstinline!run!}
+  and \passthrough{\lstinline!input\_file!} are mutually exclusive.
+\item
+  \passthrough{\lstinline!is\_sorted!}: Defines if data recorded is on
+  FPGA timestamp sorted. Defaults to \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!time\_offset!}: Subtract an offset to correct
+  for the expected delay between issuing the synchronous reset and
+  receiving it. Only used if \passthrough{\lstinline!is\_sorted=false!}.
+  Defaults to \passthrough{\lstinline!0!}.
+\item
+  \passthrough{\lstinline!input\_file!}: Filename of the input file.
+  \passthrough{\lstinline!run!} and
+  \passthrough{\lstinline!input\_file!} are mutually exclusive.
+\item
+  \passthrough{\lstinline!buffer\_depth!}: Depth of the pixel buffer
+  that is used to sort the hits with respect to time. Defaults to
+  \passthrough{\lstinline!1000!}.
+\item
+  \passthrough{\lstinline!reference\_frequency!}: Defines the reference
+  frequency of the FPGA in MHz - defaults to
+  \passthrough{\lstinline!125!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For all detectors, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histogram of pixel hit positions
+\item
+  2D histogram of pixel read in but not added to an event
+\item
+  1D histogram of the pixel timestamps
+\item
+  1D histogram of the pixel ToT
+\item
+  1D histogram of number of pixels per event
+\item
+  1D histogram with the number of pixels averaged over 1k events as
+  function of event number
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[EventLoaderMuPixTelescope]
+input_directory = "/path/to/file"
+Run = 1234
+is_sorted = false
+\end{lstlisting}

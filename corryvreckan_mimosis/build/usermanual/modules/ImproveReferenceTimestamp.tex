@@ -1,0 +1,61 @@
+\hypertarget{improvereferencetimestamp}{%
+\section{ImproveReferenceTimestamp}\label{improvereferencetimestamp}}
+
+\textbf{Maintainer}: Florian Pitters
+(\href{mailto:florian.pitters@cern.ch}{\nolinkurl{florian.pitters@cern.ch}}),
+Jens Kroeger
+(\href{mailto:jens.kroeger@cern.ch}{\nolinkurl{jens.kroeger@cern.ch}})\\
+\textbf{Module Type}: \emph{GLOBAL}\\
+\textbf{Status}: Working
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+Replaces the existing track timestamp (set in the tracking module) by
+the closest trigger timestamp. For this, a trigger timestamp has to be
+saved as SPIDR signal during data taking. If no suitable trigger is
+found for a track, the track is removed from the clipboard and thus not
+available any further.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!signal\_source!}: Determines which detector
+  plane carries the trigger signals. Only relevant for method 0. Default
+  value is \passthrough{\lstinline!"W0013\_G02"!}.
+\item
+  \passthrough{\lstinline!trigger\_latency!}: Adds a latency to the
+  trigger timestamp to shift time histograms. Default value is
+  \passthrough{\lstinline!0!}.
+\item
+  \passthrough{\lstinline!search\_window!}: Time window to search for
+  SPIDR trigger signals around the track timestamp. Default value is
+  \passthrough{\lstinline!200ns!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+The following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  number of triggers per event
+\item
+  number of tracks per event
+\item
+  time correlation between track and trigger timestamps
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[ImproveReferenceTimestamp]
+signal_source = "W0013_G02"
+trigger_latency = 20ns
+\end{lstlisting}

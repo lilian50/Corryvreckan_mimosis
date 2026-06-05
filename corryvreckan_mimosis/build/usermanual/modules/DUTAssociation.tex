@@ -1,0 +1,101 @@
+\hypertarget{dutassociation}{%
+\section{DUTAssociation}\label{dutassociation}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}})\\
+\textbf{Module Type}: \emph{DUT}\\
+\textbf{Detector Type}: \emph{all}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+Module to establish an association between clusters on a DUT plane and a
+reference track. The association allows for cuts in position and time.
+For the spatial cut, two options are implemented which can be chosen
+using \passthrough{\lstinline!use\_cluster\_centre!}.
+
+By default, the distance of the closest pixel of a cluster to the track
+intercept is compared to the spatial cut in local coordinates. If larger
+than the cut, the cluster is not associated to the track. This option
+can be chosen, e.g.~for an efficiency analysis, when the cluster center
+might be pulled away from the track intercept by a delta electron in the
+silicon. The other option is to compare the distance between the cluster
+center and the track intercept to the spatial cut (also in local
+coordinates).
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!spatial\_cut\_rel!}: Factor by which the
+  \passthrough{\lstinline!spatial\_resolution!} in X and Y of each
+  detector plane will be multiplied. These calculated value are defining
+  an ellipse which is then used as the maximum distance in the XY plane
+  allowed between clusters and a track for association to the track. By
+  default, a relative spatial cut is applied. Absolute and relative
+  spatial cuts are mutually exclusive. Defaults to
+  \passthrough{\lstinline!3.0!}.
+\item
+  \passthrough{\lstinline!spatial\_cut\_abs!}: Specifies a set of
+  absolute value (X and Y) which defines an ellipse for the maximum
+  spatial distance in the XY plane between clusters and a track for
+  association to the track. Absolute and relative spatial cuts are
+  mutually exclusive. No default value.
+\item
+  \passthrough{\lstinline!elliptic\_cut!}: If set true, the spatial cuts
+  define an ellipse, otherwise they define a rectangle. Defaults to
+  \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!time\_cut\_rel!}: Number of standard
+  deviations the \passthrough{\lstinline!time\_resolution!} of the
+  detector plane will be multiplied by. This value is then used as the
+  maximum time difference allowed between a DUT cluster and track for
+  association. By default, a relative time cut is applied. Absolute and
+  relative time cuts are mutually exclusive. Defaults to
+  \passthrough{\lstinline!3.0!}.
+\item
+  \passthrough{\lstinline!time\_cut\_abs!}: Specifies an absolute value
+  for the maximum time difference allowed between DUT cluster and track
+  for association. Absolute and relative time cuts are mutually
+  exclusive. No default value.
+\item
+  \passthrough{\lstinline!use\_cluster\_centre!}: If set true, the
+  cluster centre will be compared to the track position for the spatial
+  cut. If false, the nearest pixel in the cluster will be used. Defaults
+  to \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!charge\_cut!}: Minimum cluster charge to
+  associate a cluster to the DUT. Defaults to 0.0.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For the DUT, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Histograms of the distance in X/Y from the cluster to the pixel
+  closest to the track for various cluster sizes
+\item
+  Histogram of the number of associated clusters per track
+\item
+  Histogram of the number of clusters discarded by a given cut
+\item
+  2D Histogram with the distance between a track and all DUT clusters of
+  the event
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[DUTAssociation]
+spatial_cut = 100um, 50um
+time_cut_rel = 3.0
+use_cluster_centre = false
+\end{lstlisting}

@@ -1,0 +1,89 @@
+\hypertarget{eventloaderhdf5}{%
+\section{EventLoaderHDF5}\label{eventloaderhdf5}}
+
+\textbf{Maintainer}: Christian Bespin
+(\href{mailto:cbespin@uni-bonn.de}{\nolinkurl{cbespin@uni-bonn.de}})
+\textbf{Module Type}: \emph{DETECTOR}\\
+\textbf{Status}: Work in progress
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module loads data from hdf5 files and adds it to the clipboard. The
+input file must have extension \passthrough{\lstinline!.h5!} and follow
+the structure below:
+
+\begin{longtable}[]{@{}llllll@{}}
+\toprule
+column & row & raw & charge & timestamp {[}ns{]} & trigger\_number \\
+\midrule
+\endhead
+\passthrough{\lstinline!int!} & \passthrough{\lstinline!int!} &
+\passthrough{\lstinline!int!} & \passthrough{\lstinline!double!} &
+\passthrough{\lstinline!double!} &
+\passthrough{\lstinline!unsigned int!} \\
+\bottomrule
+\end{longtable}
+
+Compressed hdf5 files (filters) are supported via
+\href{https://github.com/HDFGroup/hdf5_plugins}{hdf5\_plugins} and must
+be found by the library at runtime (e.g., by setting the environment
+variable \passthrough{\lstinline!HDF5\_PLUGIN\_PATH!}). The module is
+capable of defining an event as well as adding records based on
+timestamp or trigger. In case of the latter, trigger information must be
+present in the events.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!filename!}: Input file name.
+\item
+  \passthrough{\lstinline!dataset\_name!}: Name of the node in the hdf5
+  file.
+\item
+  \passthrough{\lstinline!buffer\_depth!}: Buffer size (entries) for
+  chunking. Default is 100,000.
+\item
+  \passthrough{\lstinline!event\_length!}: Duration of the event if this
+  module is the first event loader and defines the event. Defaults to
+  \passthrough{\lstinline!1 us!}.
+\item
+  \passthrough{\lstinline!sync\_by\_trigger!}: Add records to the
+  clipboard based on its trigger instead of timestamp. This requires an
+  event definition with trigger information and can therefore not be
+  used as first event loader.
+\item
+  \passthrough{\lstinline!trigger\_shift!}: Shift the trigger of the
+  record by the defined value.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+The following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Histogram with pixel raw value
+\item
+  Histogram with pixel charge
+\item
+  Histogram with pixel multiplicity (hits per corryvreckan event)
+\item
+  2D map of hit positions
+\item
+  2D map of raw values per pixel
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[EventLoaderHDF5]
+filename = "path/to/file.h5"
+dataset_name = "Hits"
+\end{lstlisting}

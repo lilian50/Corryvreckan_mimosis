@@ -1,0 +1,220 @@
+\hypertarget{eventloadertimepix4}{%
+\section{EventLoaderTimepix4}\label{eventloadertimepix4}}
+
+\textbf{Maintainer}: Uwe Kraemer (uwe.kraemer@nikhef.nl)\\
+\textbf{Module Type}: \emph{DETECTOR}\\
+\textbf{Detector Type}: \emph{Timepix4}\\
+\textbf{Status}: Experimental
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module loads raw data from a Timepix4 device and adds both pixel
+data and triggers from digital pixels to the clipboard. The input files
+must have extension \passthrough{\lstinline!.dat!} and are sorted in
+time order for both halves via a buffer of sufficient size. The hit
+timestamps are derived from the \passthrough{\lstinline!40.08 MHz!}
+(reference clock) ToA counter, the fast on-pixel
+\passthrough{\lstinline!16*40.08 MHz!} Voltage Controlled Oscillator
+(VCO) which measures the number of cycles completed until end of
+\passthrough{\lstinline!40.08 MHz!} cycle called fine ToA (fToA), and
+the 4 phase shifted fToA values resulting in an ultra fine time of
+arrival (ufToA)
+
+This module requires either another event loader of another detector
+type before which defines the event start and end times (Event object on
+the clipboard) or an instance of the Metronome module which provides
+this information.
+
+\hypertarget{file-reading}{%
+\paragraph{File reading}\label{file-reading}}
+
+The method is specified using the parameter
+\passthrough{\lstinline!alternative\_file\_reading!}. In both cases a
+folder name specified by \passthrough{\lstinline!input\_directory!} such
+as \passthrough{\lstinline!/path/to/directory/!} is given
+
+\begin{itemize}
+\tightlist
+\item
+  Standard file reading: \passthrough{\lstinline!/path/to/directory/!}
+  contains subfolders for each timepix4 to be read, this requires the
+  user to move data files into the correct subfolders. These subfolder
+  names correspond to the name specified in the geometry
+  \passthrough{\lstinline![Timepix4\_0]!} looks for a folder with name
+  \passthrough{\lstinline!/path/to/directory/Timepix4\_0/!}. All files
+  ending with \passthrough{\lstinline!.dat!} in the subfolder will be
+  read.
+\item
+  Alternative file reading:
+  \passthrough{\lstinline!/path/to/directory/!} contains all data files
+  for all relevant Timepix4 to be read in and the loader checks whether
+  a corresponding name can be found in the geometry. For example for a
+  detector with name \passthrough{\lstinline![N194]!} in the geometry,
+  the alternate reading will attach all files that contain
+  \passthrough{\lstinline!N194-!} and that end in `.dat' such as
+  \passthrough{\lstinline!/path/to/directory/N194-8193-250822-221538-12124-1.dat!}.
+  The \passthrough{\lstinline!-!} is added to avoid ambiguity due to
+  existence of Timepix4 chips with ids such as
+  \passthrough{\lstinline![N19]!}
+\end{itemize}
+
+\hypertarget{digital-pixels}{%
+\paragraph{Digital pixels}\label{digital-pixels}}
+
+The timepix4 pixel electronics can be chosen to digitize for example an
+external scintillator. The four input lines split into the different
+digital pixels and are stored as trigger information with the exact
+Timepix, col and row information as different input lines go to
+different digital pixels. Information which line goes to which pixels
+are printed out in the \passthrough{\lstinline!INFO!} verbosity level.
+
+\hypertarget{timewalk-correction}{%
+\paragraph{Timewalk correction}\label{timewalk-correction}}
+
+A timewalk correction path can be provided using
+``timewalk\_correction\_path''. The current supported formats are a
+TTree as produced by the AnalysisTiming module.
+
+\hypertarget{vco-calibration}{%
+\paragraph{VCO calibration}\label{vco-calibration}}
+
+The system can perform a calibration of the VCO. While they should run
+at \passthrough{\lstinline!16*40.08 MHz!}, the true value often differs.
+Using calculate\_VCO the eventloader will try to calculate the VCO
+correction. A minimum statistics for each pixel is given via
+VCO\_min\_hit which defaults to 3000 hits per pixel. This root file can
+then be provided using the
+\passthrough{\lstinline!vco\_calibration\_path!} option.
+
+For the best timing performance both a
+\passthrough{\lstinline!timewalk\_correction\_path!} as well as a
+\passthrough{\lstinline!vco\_calibration\_path!} should be provided. The
+actual parameters shouldn't change between runs unless outside
+parameters change a lot (for example temperature).
+
+\hypertarget{tot-to-charge-conversion}{%
+\paragraph{ToT to Charge conversion}\label{tot-to-charge-conversion}}
+
+The system can also read in a \passthrough{\lstinline!.txt!} file
+located in a folder specified via
+\passthrough{\lstinline!charge\_calibration\_path!}. The file must be
+named like the detector in the geometry
+\passthrough{\lstinline![N122] = N122\_charge.txt!} that contains fit
+parameters in order to convert tot into charge in electrons for each
+pixel. The current supported format for the
+\passthrough{\lstinline!.txt!} file is the standard tpx4tools generated
+tpx4chargecal format. It will try to read all corresponding files in the
+folder and assign them to the corresponding detectors.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!input\_directory!}: Path to the directory
+  above the data directory for each device. The device name is added to
+  the path during the module.
+\item
+  \passthrough{\lstinline!buffer\_depth!}: Sets a custom buffer depth.
+  Default is 10000. Depending on the beam structure and location a
+  bigger one can be necessary for good synchronization and sorting
+  between the two halves
+\item
+  \passthrough{\lstinline!with\_tree!}: Boolean to check if the debug
+  ttree should be produced. Defaults to false
+\item
+  \passthrough{\lstinline!timewalk\_correction\_path!}: Path to root
+  file containing TTree with the timewalk correction as generated by
+  AnalysisTiming
+\item
+  \passthrough{\lstinline!ref\_clock\_frequency!}: Sets the input clock
+  frequency for the system used for time conversion and synchronization.
+  System can operate with different input clocks based on SPIDR4
+  configuration. Defaults to 40.08 MHz used by the TPX4 telescope.
+\item
+  \passthrough{\lstinline!vco\_calibration\_path!}: Path to root file
+  containing TTree with the VCO correction as generated by the
+  EventLoaderTimepix4 module with option calculate\_VCO
+\item
+  \passthrough{\lstinline!vco\_min\_hit!}: Number of hits required per
+  pixel in order to perform a VCO calibration. Set to 3000 to avoid low
+  statistics issues
+\item
+  \passthrough{\lstinline!calculate\_vco!}: Flag setting whether the
+  eventloader should perform a VCO calibration and store that data in a
+  TTree
+\item
+  \passthrough{\lstinline!charge\_calibration\_path!} : Path to folder
+  containing detector named \passthrough{\lstinline!<Name>\_charge.txt!}
+  files with corresponding fit parameters
+\item
+  \passthrough{\lstinline!tot\_cut!}: ToT cut below which hits are not
+  read into pixels and timersignals for noise filtering. Defaults to 0
+  ns
+\item
+  \passthrough{\lstinline!raw\_tree!}: When set to true, stores raw data
+  of pixels to a TTree for debugging purposes. Defaults to false
+\item
+  \passthrough{\lstinline!global\_timewalk!}: Boolean flag checking
+  whether a only the global timewalk should be applied. Defaults to
+  false
+\item
+  \passthrough{\lstinline!alternative\_file\_reading!}: Boolean flag
+  whether an alternative new file reading should be used that doesn't
+  use subfolders. Defaults to false for the standard method
+\item
+  \passthrough{\lstinline!tot\_range!}: Sets the maximum range of the ns
+  converted rawfulltot. Defaults to 200000
+\item
+  \passthrough{\lstinline!tot\_bins!}: Sets the number of bins for the
+  tot histogram. Defaults to 2000
+\item
+  \passthrough{\lstinline!charge\_range!}: Sets the maximum range of the
+  charge histogram in (e-). Defaults to 100000
+\item
+  \passthrough{\lstinline!charge\_bins!}: Sets the number of bins for
+  the charge histogram. Defaults to 1000
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For all detectors, the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  the following plots are produced for both normal pixels and digital
+  pixels
+\item
+  2D map of pixel positions
+\item
+  raw ToA, extended ToA and hittime for each pixel hit
+\item
+  Histogram with pixel ToT in different states (raw, full, corrected)
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+Standard: \passthrough{\lstinline!/path/to/directory!} contains
+subfolders with names corresponding to detector names in the geometry.
+These subfolders contain the actual \passthrough{\lstinline!.dat!} files
+
+\begin{lstlisting}
+[EventLoaderTimepix4]
+input_directory = "/path/to/directory"
+buffer_depth = 10000  
+\end{lstlisting}
+
+Alternative: \passthrough{\lstinline!/path/to/directory!} contains
+datafiles corresponding to detector names in the geometry.
+
+\begin{lstlisting}
+[EventLoaderTimepix4]
+input_directory = "/path/to/directory"
+buffer_depth = 10000
+alternative_file_reading = true
+\end{lstlisting}

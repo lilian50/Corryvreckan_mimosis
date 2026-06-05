@@ -1,0 +1,50 @@
+\hypertarget{eventloadertimestamp}{%
+\section{EventLoaderTimestamp}\label{eventloadertimestamp}}
+
+\textbf{Maintainer}: Eric Buschmann (eric.buschmann@cern.ch)
+\textbf{Module Type}: \emph{DETECTOR} \textbf{Status}: Immature
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+Stripped-down version of \passthrough{\lstinline!EventLoaderTimepix3!}.
+This module loads only the trigger information from the data and adds
+triggers to the event. If no event is defined, a new event centered on
+the trigger timestamp is created. This module is intended to be used
+with devices connected to the TDC inputs on a SPIDR board to synchronise
+the device via the recorded trigger numbers to the rest of the
+telescope. To compensate for external delays, the
+\passthrough{\lstinline!time\_offset!} parameter of this module should
+be used instead of the \passthrough{\lstinline!time\_offset!} parameter
+of the device in the geometry file to make sure that the correct event
+is associated.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!event\_length!}: Duration of the events.
+  Defaults to \passthrough{\lstinline!10us!}.
+\item
+  \passthrough{\lstinline!time\_offset!}: Time offset to be added to the
+  timestamps. Used to compensate time offsets for signals connected to
+  the TDC inputs.
+\item
+  \passthrough{\lstinline!buffer\_depth!}: Depth of the buffer for
+  sorting triggers. Defaults to \passthrough{\lstinline!10!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+No plots are produced.
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[EventLoaderTimestamp]
+time_offset = -200ns
+\end{lstlisting}

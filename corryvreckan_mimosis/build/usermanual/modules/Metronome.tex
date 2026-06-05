@@ -1,0 +1,57 @@
+\hypertarget{metronome}{%
+\section{Metronome}\label{metronome}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}})\\
+\textbf{Module Type}: \emph{GLOBAL}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+The \passthrough{\lstinline!Metronome!} module can be used to slice data
+without strict event structure in arbitrarily long time frames, which
+serve as event definition for subsequent modules. A new Event object is
+created and stored on the clipboard, with the begin and end of the frame
+calculated from the \passthrough{\lstinline!event\_length!} parameter.
+
+The module also provides the option to add trigger IDs to the generated
+event by specifying the number of triggers to be set per event via the
+\passthrough{\lstinline!trigger!}. Trigger IDs are consecutive numbers,
+starting at zero. With a setting of
+\passthrough{\lstinline!triggers = 2!}, the first event would receive
+trigger IDs 0 and 1, the subsequent event 2 and 3 and so forth. A more
+detailed description is provided in the event building chapter of the
+user manual.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!event\_length!}: Length of the event to be
+  defined in physical units (not clock cycles of a specific device).
+  Default value is \passthrough{\lstinline!10us!}.
+\item
+  \passthrough{\lstinline!skip\_time!}: Time to skip at the begin of the
+  run before processing the first event. Defaults to
+  \passthrough{\lstinline!0us!}.
+\item
+  \passthrough{\lstinline!triggers!}: Number of triggers to generate and
+  add to each event. All trigger timestamps are set to the center of the
+  configured metronome time frame. Defaults to zero, i.e.~no triggers
+  are added.
+\item
+  \passthrough{\lstinline!skip\_triggers!}: Number of trigger IDs to
+  skip at the begin of the run, before processing the first event.
+  Defaults to 0.
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[Metronome]
+event_length = 500ns
+\end{lstlisting}

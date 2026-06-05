@@ -1,0 +1,59 @@
+\hypertarget{textwriter}{%
+\section{TextWriter}\label{textwriter}}
+
+\textbf{Maintainer}: Paul Schuetze
+(\href{mailto:paul.schuetze@desy.de}{\nolinkurl{paul.schuetze@desy.de}})\\
+\textbf{Module Type}: \emph{GLOBAL}\\
+\textbf{Status}: Functional
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module writes objects to an ASCII text file. For this, the data
+content of the selected objects available on the clipboard are printed
+to the specified file.
+
+Events are separated by an event header
+
+\begin{lstlisting}
+=== <event number> ===
+\end{lstlisting}
+
+and individual object types by the type marker:
+
+\begin{lstlisting}
+--- <detector name> ---
+\end{lstlisting}
+
+With \passthrough{\lstinline!include!} and
+\passthrough{\lstinline!exclude!} certain object types can be selected
+to be printed.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!file\_name!} : Name of the data file to
+  create, relative to the output directory of the framework. The file
+  extension \passthrough{\lstinline!.txt!} will be appended if not
+  present.
+\item
+  \passthrough{\lstinline!include!} : Array of object names to write to
+  the ASCII text file, all other object names are ignored (cannot be
+  used together simultaneously with the \emph{exclude} parameter).
+\item
+  \passthrough{\lstinline!exclude!}: Array of object names that are not
+  written to the ASCII text file (cannot be used together simultaneously
+  with the \emph{include} parameter).
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[TextWriter]
+file_name = "exampleFileName"
+include = "Pixel"
+\end{lstlisting}

@@ -1,0 +1,51 @@
+\hypertarget{eventloaderwaveform}{%
+\section{EventLoaderWaveform}\label{eventloaderwaveform}}
+
+\textbf{Maintainer}: Eric Buschmann (eric.buschmann@cern.ch)
+\textbf{Module Type}: \emph{DETECTOR} \textbf{Status}: Immature
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+Loads raw waveforms recorded by an oscilloscope and stores them in the
+event clipboard. Waveforms are matched to trigger numbers stored in the
+event.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!input\_directory!}: Path to the directory
+  containing the data files.
+\item
+  \passthrough{\lstinline!channels!}: List of channels for which
+  waveforms should be loaded.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+\begin{itemize}
+\tightlist
+\item
+  Histogram of event numbers
+\end{itemize}
+
+For each detector the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  2D histogram of pixel hit positions
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[EventLoaderWaveform]
+input_directory = "path/to/directory"
+channels = "ch4"
+\end{lstlisting}

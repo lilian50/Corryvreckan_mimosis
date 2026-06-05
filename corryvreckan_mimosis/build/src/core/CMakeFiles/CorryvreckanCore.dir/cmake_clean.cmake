@@ -1,0 +1,43 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/CorryvreckanCore.dir/Corryvreckan.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/Corryvreckan.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/clipboard/Clipboard.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/clipboard/Clipboard.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/config/ConfigManager.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/config/ConfigManager.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/config/ConfigReader.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/config/ConfigReader.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/config/Configuration.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/config/Configuration.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/config/OptionParser.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/config/OptionParser.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/config/exceptions.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/config/exceptions.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/detector/Detector.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/detector/Detector.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/detector/HexagonalPixelDetector.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/detector/HexagonalPixelDetector.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/detector/PixelDetector.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/detector/PixelDetector.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/detector/PixelGapModuleDetector.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/detector/PixelGapModuleDetector.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/detector/PixelModuleDetector.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/detector/PixelModuleDetector.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/detector/PolarDetector.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/detector/PolarDetector.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/detector/exceptions.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/detector/exceptions.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/module/Module.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/module/Module.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/module/ModuleManager.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/module/ModuleManager.cpp.o.d"
+  "CMakeFiles/CorryvreckanCore.dir/utils/ThreadPool.cpp.o"
+  "CMakeFiles/CorryvreckanCore.dir/utils/ThreadPool.cpp.o.d"
+  "libCorryvreckanCore.pdb"
+  "libCorryvreckanCore.so"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/CorryvreckanCore.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

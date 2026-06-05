@@ -1,0 +1,91 @@
+\hypertarget{clusteringspatial}{%
+\section{ClusteringSpatial}\label{clusteringspatial}}
+
+\textbf{Maintainer}: Daniel Hynds
+(\href{mailto:daniel.hynds@cern.ch}{\nolinkurl{daniel.hynds@cern.ch}})\\
+\textbf{Module Type}: \emph{DETECTOR}\\
+\textbf{Detector Type}: \emph{all}\\
+\textbf{Status}: Functioning
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module clusters the input data of a detector without individual hit
+timestamps. The clustering method only uses positional information:
+either charge-weighted center-of-gravity or arithmetic mean calculation,
+and no timing information. If the pixel information is binary (i.e.~no
+valid charge-equivalent information is available), the arithmetic mean
+is calculated for the position. Also, if one pixel of a cluster has
+charge zero, the arithmetic mean is calculated even if charge-weighting
+is selected because it is assumed that the zero-reading is false and
+does not to represent a low charge but an unknown value. These clusters
+are stored on the clipboard for each device. Split clusters can be
+recovered using a larger search radius for neighboring pixels. Their
+width is defined as the maximum extent in column/row direction, i.e.~a
+cluster of pixels (1,10), (1,12) would have a column width of 1 and a
+row width of 3.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!use\_trigger\_timestamp!}: If true, the first
+  trigger timestamp of the Corryvreckan event is set as the cluster
+  timestamp. Caution when using this method for very long events
+  containing multiple triggers. If false, the last pixel added to the
+  cluster defines the timestamp. Default value is
+  \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!charge\_weighting!}: If true, calculate a
+  charge-weighted mean for the cluster center. If false, calculate the
+  simple arithmetic mean. Defaults to \passthrough{\lstinline!true!}.
+\item
+  \passthrough{\lstinline!reject\_by\_roi!}: If true, clusters
+  positioned outside the ROI set for the detector will be rejected.
+  Defaults to \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!neighbor\_radius\_col!}: Search radius for
+  neighboring pixels in column direction, defaults to
+  \passthrough{\lstinline!1!} (do not allow split clusters)
+\item
+  \passthrough{\lstinline!neighbor\_radius\_row!}: Search radius for
+  neighboring pixels in row direction, defaults to
+  \passthrough{\lstinline!1!} (do not allow split clusters)
+\item
+  \passthrough{\lstinline!output\_plots\_charge\_max!} : Set the x-axis
+  maximum of the cluster charge histogram, defaults to 50ke.
+\item
+  \passthrough{\lstinline!output\_plots\_charge\_bins!} : Set the number
+  of bins for the cluster charge histogram, defaults to 5000.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each detector the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Histograms for cluster size, seed charge, width (columns/X and rows/Y)
+\item
+  Cluster charge histogram
+\item
+  2D cluster positions in global and local coordinates
+\item
+  Cluster times
+\item
+  Cluster multiplicity
+\item
+  Cluster uncertainty
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[ClusteringSpatial]
+use_trigger_timestamp = true
+\end{lstlisting}

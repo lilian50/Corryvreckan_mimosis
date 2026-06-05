@@ -1,0 +1,122 @@
+\hypertarget{maskcreator}{%
+\section{MaskCreator}\label{maskcreator}}
+
+\textbf{Maintainer}: Simon Spannagel
+(\href{mailto:simon.spannagel@cern.ch}{\nolinkurl{simon.spannagel@cern.ch}})\\
+\textbf{Module Type}: \emph{DETECTOR}\\
+\textbf{Detector Type}: \emph{all}\\
+\textbf{Status}: Work in progress
+
+\hypertarget{description}{%
+\subsubsection{Description}\label{description}}
+
+This module reads in \passthrough{\lstinline!pixel!} objects for each
+device from the clipboard, and masks pixels considered noisy or dead.
+
+Currently, three methods are available. The
+\passthrough{\lstinline!localdensity!} noise estimation method is taken
+from the Proteus framework \autocite{proteus-repo} developed by
+Université de Genève. It uses a local estimate of the expected hit rate
+to find pixels that are a certain number of standard deviations away
+from this estimate. The second method,
+\passthrough{\lstinline!frequency!}, is a simple cut on a global pixel
+firing frequency which masks pixels with a hit rate larger than
+\passthrough{\lstinline!frequency\_cut!} times the mean global hit rate.
+The bare occupancy is adjusted to account for pixel area in detectors
+with non-identical pixels
+(e.g.~\passthrough{\lstinline!PixelModuleDetector!} and
+\passthrough{\lstinline!RadialStripDetector!}). The third method,
+\passthrough{\lstinline!dead!}, simply masks all pixels without any
+recorded hits and adds them to the mask file similar to the
+\passthrough{\lstinline!mask\_dead\_pixels!} flag. Unlike this flag it
+however ignores any sort of noise masking method. This can be useful
+when pixels in the chip were masked before data acquisition and appear
+as unresponsive in the data set.
+
+The module appends the pixels to be masked to the mask files provided in
+the geometry file for each device. If no mask file is specified there, a
+new file \passthrough{\lstinline!mask\_<detector\_name>.txt!} is created
+in the globally configured output directory. Already existing masked
+pixels are maintained. No masks are applied in this module as this is
+done by the respective event loader modules when reading input data.
+
+\hypertarget{parameters}{%
+\subsubsection{Parameters}\label{parameters}}
+
+\begin{itemize}
+\tightlist
+\item
+  \passthrough{\lstinline!method!}: Select the method to evaluate dead
+  or noisy pixels. Can be either \passthrough{\lstinline!dead!},
+  \passthrough{\lstinline!localdensity!} or
+  \passthrough{\lstinline!frequency!}, where the latter is chosen by
+  default.
+\item
+  \passthrough{\lstinline!frequency\_cut!}: Frequency threshold to
+  declare a pixel as noisy, defaults to 50. This means, if a pixel
+  exhibits 50 times more hits than the average pixel on the sensor, it
+  is considered noisy and is masked. Only used in
+  \passthrough{\lstinline!frequency!} mode.
+\item
+  \passthrough{\lstinline!bins\_occupancy!}: Number of bins for
+  occupancy distribution histograms, defaults to 128.
+\item
+  \passthrough{\lstinline!density\_bandwidth!}: Bandwidth for local
+  density estimator, defaults to \passthrough{\lstinline!2!} and is only
+  used in \passthrough{\lstinline!localdensity!} mode.
+\item
+  \passthrough{\lstinline!sigma\_above\_avg\_max!}: Cut for noisy
+  pixels, number of standard deviations above average, defaults to
+  \passthrough{\lstinline!5!}. Only used in
+  \passthrough{\lstinline!localdensity!} mode.
+\item
+  \passthrough{\lstinline!rate\_max!}: Maximum rate, defaults to
+  \passthrough{\lstinline!1!}. Only used in
+  \passthrough{\lstinline!localdensity!} mode.
+\item
+  \passthrough{\lstinline!mask\_dead\_pixels!}: If
+  \passthrough{\lstinline!true!}, the module will search for pixels
+  without any recorded hits and add them to the mask file. Default is
+  \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!write\_new\_config!}: If
+  \passthrough{\lstinline!true!} and the detector config did not
+  previously hold a mask file, then the new mask file is added to the
+  outgoing config. Default is \passthrough{\lstinline!false!}.
+\item
+  \passthrough{\lstinline!new\_config\_suffix!}: If
+  \passthrough{\lstinline!write\_new\_config=true!} and the detector
+  config did not previously hold a mask file, add a suffix to the new
+  mask file. Default is \passthrough{\lstinline!""!} (no suffix).
+\item
+  \passthrough{\lstinline!square\_big\_pixel\_weight!}: The occupancy
+  for masking is adjusted for pixel area - however, in some detectors,
+  cross-talk between neighbours can also scale linearly with pixel size,
+  giving localised occupancies that increase by the square of the pixel
+  area. Setting this option to \passthrough{\lstinline!true!} divides
+  the bare occupancy by the area squared (rather than just the area) to
+  account for this. Defaults to \passthrough{\lstinline!false!}.
+\end{itemize}
+
+\hypertarget{plots-produced}{%
+\subsubsection{Plots produced}\label{plots-produced}}
+
+For each detector the following plots are produced:
+
+\begin{itemize}
+\tightlist
+\item
+  Map of masked pixels
+\item
+  2D histogram of occupancy
+\end{itemize}
+
+\hypertarget{usage}{%
+\subsubsection{Usage}\label{usage}}
+
+\begin{lstlisting}
+[MaskCreator]
+frequency_cut = 10
+\end{lstlisting}
+
+\autocite{proteus-repo}: https://gitlab.cern.ch/proteus/proteus
